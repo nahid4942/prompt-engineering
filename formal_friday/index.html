@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formal Friday — Formal Wear & Tailoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181f; --navy:#1c2b45; --navy-deep:#101a2c;
+    --paper:#f3efe6; --paper-dim:#e9e2d2;
+    --brass:#b08d57; --brass-light:#d4b483;
+    --burgundy:#6e2a35; --cream:#f7f4ee; --charcoal:#23262b;
+    --line:rgba(176,141,87,0.35);
+    --shadow: 0 20px 50px rgba(16,20,28,0.25);
+    --ok:#2f9e5b; --danger:#a13d3d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--charcoal); font-family:'Inter', sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  .eyebrow{font-family:'JetBrains Mono', monospace; letter-spacing:.16em; text-transform:uppercase; font-size:.72rem; font-weight:600; color:var(--brass);}
+  h1,h2,h3,.display{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+  button{font-family:inherit; cursor:pointer;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  section{position:relative;}
+
+  /* ---------- SCROLL PROGRESS TAPE ---------- */
+  .progress-tape{position:fixed; top:76px; left:0; right:0; z-index:99; height:22px; background:rgba(16,26,44,0.92); border-bottom:1px solid rgba(176,141,87,0.25); overflow:hidden; transition:top .3s ease;}
+  header.scrolled + .progress-tape{top:58px;}
+  .progress-fill{height:100%; width:0%; background:repeating-linear-gradient(90deg, var(--brass) 0, var(--brass) 1px, transparent 1px, transparent 8px); position:relative; transition:width .1s linear;}
+  .progress-marker{position:absolute; top:0; right:0; height:100%; display:flex; align-items:center; padding:0 10px; background:var(--brass); font-family:'JetBrains Mono', monospace; font-size:.62rem; font-weight:700; color:var(--ink); white-space:nowrap; transform:translateX(100%);}
+
+  /* ---------- NAV ---------- */
+  header{position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(16,26,44,0.92); backdrop-filter: blur(8px); border-bottom:1px solid rgba(176,141,87,0.25); transition:all .3s ease;}
+  header.scrolled nav.wrap{height:58px;}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:76px; transition:height .3s ease;}
+  .wordmark{font-family:'Fraunces', serif; color:var(--cream); font-size:1.15rem; font-weight:600; letter-spacing:.02em; display:flex; align-items:baseline; gap:8px;}
+  .wordmark span{font-family:'JetBrains Mono', monospace; font-size:.62rem; color:var(--brass); letter-spacing:.2em; font-weight:600;}
+  .nav-links{display:flex; gap:30px; align-items:center;}
+  .nav-links a{color:var(--cream); font-size:.86rem; font-weight:500; position:relative; padding:6px 0;}
+  .nav-links a::after{content:''; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--brass); transition:width .3s ease;}
+  .nav-links a:hover::after, .nav-links a.active::after{width:100%;}
+  .nav-links a.active{color:var(--brass-light);}
+  .nav-cta{background:var(--brass); color:var(--ink) !important; padding:10px 20px; border-radius:2px; font-size:.8rem !important; font-weight:600 !important;}
+  .nav-cta::after{display:none;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{width:24px; height:2px; background:var(--cream); transition:transform .3s ease, opacity .3s ease;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .cart-btn{position:relative; background:none; border:1px solid rgba(247,244,238,0.3); border-radius:999px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:var(--cream); margin-left:16px; transition:border-color .25s ease;}
+  .cart-btn:hover{border-color:var(--brass);}
+  .cart-btn svg{width:18px; height:18px;}
+  .cart-count{position:absolute; top:-6px; right:-6px; background:var(--brass); color:var(--ink); font-family:'JetBrains Mono', monospace; font-size:.62rem; font-weight:700; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:transform .2s ease;}
+  .cart-count.bump{transform:scale(1.35);}
+
+  /* ---------- ANNOUNCEMENT BAR ---------- */
+  .announce-bar{position:fixed; top:0; left:0; right:0; z-index:102; background:var(--burgundy); color:var(--cream); overflow:hidden;}
+  .announce-inner{display:flex; align-items:center; justify-content:center; gap:16px; height:38px; position:relative;}
+  .announce-text{font-family:'JetBrains Mono', monospace; font-size:.74rem; letter-spacing:.02em; text-align:center; cursor:pointer; transition:opacity .3s ease;}
+  .announce-text strong{color:var(--brass-light); font-weight:700;}
+  .announce-close{position:absolute; right:32px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(247,244,238,0.6); font-size:.75rem; padding:4px; line-height:1;}
+  .announce-close:hover{color:var(--cream);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      repeating-linear-gradient(115deg, rgba(176,141,87,0.06) 0px, rgba(176,141,87,0.06) 1px, transparent 1px, transparent 34px),
+      linear-gradient(100deg, rgba(16,26,44,0.97) 0%, rgba(16,26,44,0.88) 38%, rgba(16,26,44,0.55) 65%, rgba(16,26,44,0.3) 100%),
+      url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=70') center 20% / cover no-repeat;
+    color:var(--cream); padding:200px 0 130px; position:relative; overflow:hidden;
+  }
+  .hero::before{content:''; position:absolute; top:-40%; right:-10%; width:600px; height:600px; border:1px solid rgba(176,141,87,0.18); border-radius:50%;}
+  .hero::after{content:''; position:absolute; top:-30%; right:0%; width:440px; height:440px; border:1px solid rgba(176,141,87,0.14); border-radius:50%;}
+  .hero-lapel{position:absolute; right:6%; top:50%; transform:translateY(-50%); width:340px; height:420px; opacity:.9; z-index:1;}
+  .hero-lapel path{fill:none; stroke:var(--brass); stroke-width:1.4; stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw-lapel 2.6s ease forwards .3s;}
+  @keyframes draw-lapel{ to{ stroke-dashoffset:0; } }
+  .pin{position:absolute; width:6px; height:6px; background:var(--brass-light); border-radius:50%; animation:float-pin 5s ease-in-out infinite; opacity:.7;}
+  @keyframes float-pin{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+  .hero-inner{max-width:680px; position:relative; z-index:2;}
+  .hero .eyebrow{margin-bottom:22px; display:inline-block; opacity:0; animation:fade-up .7s ease forwards .1s;}
+  .hero h1{font-size:clamp(2.4rem, 5.2vw, 4.1rem); line-height:1.06; margin-bottom:26px; opacity:0; animation:fade-up .7s ease forwards .25s;}
+  .hero h1 em{font-style:italic; color:var(--brass-light);}
+  .hero p.lede{font-size:1.08rem; color:rgba(247,244,238,0.78); max-width:520px; margin-bottom:40px; opacity:0; animation:fade-up .7s ease forwards .4s;}
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap; opacity:0; animation:fade-up .7s ease forwards .55s;}
+  @keyframes fade-up{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:15px 26px; font-size:.88rem; font-weight:600; border-radius:2px; border:1px solid transparent; transition:transform .2s ease, box-shadow .25s ease, background .25s ease, color .25s ease; position:relative;}
+  .btn-primary{background:var(--brass); color:var(--ink);}
+  .btn-primary:hover{box-shadow:0 10px 24px rgba(176,141,87,0.35);}
+  .btn-outline{border:1px solid rgba(247,244,238,0.4); color:var(--cream); background:transparent;}
+  .btn-outline:hover{border-color:var(--brass); color:var(--brass-light);}
+  .btn-sm{padding:8px 14px; font-size:.76rem;}
+  .btn-danger{background:var(--danger); color:#fff;}
+
+  /* ---------- STATS ---------- */
+  .stats{background:var(--navy-deep); border-top:1px solid var(--line); padding:0;}
+  .stats .wrap{display:grid; grid-template-columns:repeat(4,1fr);}
+  .stat{padding:34px 20px; text-align:center; border-left:1px solid var(--line);}
+  .stat:first-child{border-left:none;}
+  .stat .num{font-family:'Fraunces', serif; font-size:2.1rem; color:var(--brass-light); font-weight:600;}
+  .stat .lbl{font-family:'JetBrains Mono', monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(247,244,238,0.55); margin-top:6px;}
+
+  /* ---------- TAPE DIVIDER ---------- */
+  .tape{background:var(--brass); height:46px; position:relative; overflow:hidden;}
+  .tape-track{display:flex; align-items:center; height:100%; white-space:nowrap; animation:tape-scroll 34s linear infinite; width:max-content;}
+  .tape-tick{width:22px; text-align:center; position:relative; font-family:'JetBrains Mono', monospace; font-size:.72rem; font-weight:600; color:var(--ink);}
+  .tape-tick::before{content:''; display:block; width:1px; height:10px; background:var(--ink); margin:0 auto 4px; opacity:.55;}
+  .tape-tick.major::before{height:16px; opacity:.9;}
+  .tape-tick.major{font-weight:700;}
+  @keyframes tape-scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{max-width:620px; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:14px; display:block;}
+  .section-head h2{font-size:clamp(1.9rem, 3.4vw, 2.6rem); color:var(--ink);}
+  .section-head p{color:#5a5f68; margin-top:14px; font-size:1rem;}
+
+  /* ---------- CATEGORIES / PRODUCTS ---------- */
+  .categories{padding:110px 0 100px; background:var(--paper);}
+  .cat-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  .cat-card{background:var(--cream); border:1px solid rgba(20,24,31,0.1); padding:0 0 28px; position:relative; transition:border-color .3s ease, transform .35s ease, box-shadow .35s ease; display:flex; flex-direction:column; will-change:transform;}
+  .cat-card:hover{border-color:var(--brass); box-shadow:0 18px 40px rgba(20,24,31,0.14); z-index:2;}
+  .cat-media{position:relative;}
+  .cat-media-inner{height:180px; position:relative; overflow:hidden; background:var(--navy-deep); cursor:pointer;}
+  .cat-media-inner img{width:100%; height:100%; object-fit:cover; filter:grayscale(15%); transition:transform .6s ease, filter .4s ease;}
+  .cat-card:hover .cat-media-inner img{transform:scale(1.08); filter:grayscale(0%);}
+  .cat-media-inner::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(16,20,28,0.55) 100%);}
+
+  /* ---------- CAROUSEL (card media, multiple photos) ---------- */
+  .media-carousel-track{position:absolute; inset:0;}
+  .media-carousel-track img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .45s ease, transform .6s ease; filter:grayscale(15%);}
+  .media-carousel-track img.active{opacity:1;}
+  .cat-card:hover .media-carousel-track img.active{transform:scale(1.08); filter:grayscale(0%);}
+  .carousel-arrow{position:absolute; top:50%; transform:translateY(-50%); width:30px; height:30px; border-radius:50%; background:rgba(16,20,28,0.55); border:none; color:var(--cream); font-size:.95rem; display:flex; align-items:center; justify-content:center; z-index:3; opacity:0; transition:opacity .2s ease, background .2s ease; cursor:pointer;}
+  .carousel-arrow:hover{background:rgba(16,20,28,0.85);}
+  .carousel-arrow.prev{left:10px;}
+  .carousel-arrow.next{right:10px;}
+  .cat-media:hover .carousel-arrow, .look-visual:hover .carousel-arrow, .pm-media:hover .carousel-arrow{opacity:1;}
+  .carousel-dots{position:absolute; left:0; right:0; bottom:10px; display:flex; justify-content:center; gap:6px; z-index:3;}
+  .carousel-dots button{width:6px; height:6px; padding:0; border-radius:50%; border:none; background:rgba(247,244,238,0.5); cursor:pointer; transition:background .2s ease, transform .2s ease;}
+  .carousel-dots button.active{background:var(--cream); transform:scale(1.3);}
+  .cat-body{padding:22px 26px 0; flex:1 1 auto;}
+  .cat-card .fold{position:absolute; top:0; right:0; width:0; height:0; border-style:solid; border-width:0 26px 26px 0; border-color:transparent var(--brass) transparent transparent; opacity:.9; transition:border-width .3s ease; z-index:2;}
+  .cat-card:hover .fold{border-width:0 34px 34px 0;}
+  .cat-icon{width:34px; height:34px; position:absolute; left:22px; bottom:-17px; background:var(--brass); border-radius:50%; padding:8px; stroke:var(--ink); fill:none; stroke-width:1.6; box-shadow:0 6px 16px rgba(16,20,28,0.3); transition:transform .4s ease; z-index:3;}
+  .cat-card:hover .cat-icon{transform:rotate(-8deg) scale(1.08);}
+  .cat-card h3{font-size:1.2rem; color:var(--ink); margin:20px 0 8px;}
+  .cat-card p{font-size:.86rem; color:#6b6f78; margin-bottom:16px;}
+  .cat-price{font-family:'JetBrains Mono', monospace; font-size:.78rem; color:var(--brass); font-weight:600; letter-spacing:.02em; display:block; padding:0 26px; margin-bottom:14px;}
+  .quick-view{position:absolute; inset:0; background:rgba(16,20,28,0.0); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:1;}
+  .quick-view span{opacity:0; transform:translateY(8px); background:var(--cream); color:var(--ink); font-family:'JetBrains Mono', monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:9px 18px; border-radius:999px; transition:opacity .25s ease, transform .25s ease;}
+  .cat-media:hover .quick-view span, .look-visual:hover .quick-view span{opacity:1; transform:translateY(0);}
+  .add-to-order-mini{margin:0 26px 20px; padding:10px; width:calc(100% - 52px); background:transparent; border:1px solid var(--navy); color:var(--navy); font-size:.78rem; font-weight:600; border-radius:2px; transition:all .25s ease;}
+  .add-to-order-mini:hover{background:var(--navy); color:var(--cream);}
+  .add-to-order-mini:disabled{opacity:.4; cursor:not-allowed; border-color:#8a8f98; color:#8a8f98;}
+  .add-to-order-mini:disabled:hover{background:transparent; color:#8a8f98;}
+  .stock-badge{position:absolute; top:14px; right:14px; z-index:2; font-family:'JetBrains Mono', monospace; font-size:.6rem; letter-spacing:.06em; text-transform:uppercase; padding:4px 9px; border-radius:2px; font-weight:600;}
+  .stock-badge.made-to-order{background:var(--brass); color:var(--ink);}
+  .stock-badge.sold-out{background:var(--danger); color:#fff;}
+  .cat-card.is-sold-out .cat-media-inner img, .look-card.is-sold-out .look-visual img{filter:grayscale(80%); opacity:.55;}
+
+  .look-info .add-to-order-mini{margin:14px 22px 0; width:calc(100% - 44px);}
+
+  /* ---------- BESPOKE PROCESS ---------- */
+  .bespoke{background:var(--ink); color:var(--cream); padding:110px 0;}
+  .bespoke .section-head p{color:rgba(247,244,238,0.6);}
+  .bespoke .section-head h2{color:var(--cream);}
+  .steps{display:grid; grid-template-columns:repeat(4, 1fr); gap:28px;}
+  .step{border-top:1px solid var(--line); padding-top:22px; transition:transform .3s ease;}
+  .step:hover{transform:translateY(-6px);}
+  .step .num{font-family:'JetBrains Mono', monospace; font-size:.78rem; color:var(--brass); display:flex; align-items:center; gap:10px; margin-bottom:18px;}
+  .step .num::after{content:''; flex:1; height:1px; background:var(--line);}
+  .step h3{font-family:'Fraunces', serif; font-size:1.15rem; font-weight:600; margin-bottom:10px;}
+  .step p{font-size:.86rem; color:rgba(247,244,238,0.62);}
+
+  /* ---------- FABRIC LIBRARY ---------- */
+  /* ---------- OFFERS ---------- */
+  .offers{padding:110px 0; background:var(--paper-dim);}
+  .offer-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  .offer-card{background:var(--cream); border:1px solid rgba(20,24,31,0.1); border-top:3px solid var(--burgundy); padding:28px 26px; display:flex; flex-direction:column; transition:transform .3s ease, box-shadow .3s ease;}
+  .offer-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .offer-badge{display:inline-block; align-self:flex-start; font-family:'JetBrains Mono', monospace; font-size:.68rem; font-weight:700; letter-spacing:.05em; color:#fff; background:var(--burgundy); padding:5px 11px; border-radius:2px; margin-bottom:16px;}
+  .offer-card h3{font-size:1.1rem; color:var(--ink); margin-bottom:10px;}
+  .offer-card p{font-size:.86rem; color:#6b6f78; margin-bottom:16px; flex:1 1 auto;}
+  .offer-code{display:flex; align-items:center; justify-content:space-between; background:var(--paper-dim); border:1px dashed rgba(20,24,31,0.25); border-radius:4px; padding:9px 12px; margin-bottom:16px;}
+  .offer-code span{font-family:'JetBrains Mono', monospace; font-size:.82rem; font-weight:700; letter-spacing:.06em; color:var(--ink);}
+  .offer-copy{font-family:'JetBrains Mono', monospace; font-size:.66rem; letter-spacing:.04em; text-transform:uppercase; color:var(--burgundy); background:none; border:none; font-weight:600;}
+  .offer-copy:hover{text-decoration:underline;}
+  .offer-footer{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:6px;}
+  .offer-valid{font-family:'JetBrains Mono', monospace; font-size:.7rem; color:#8a8f98;}
+  .offer-cta{font-size:.82rem; font-weight:600; color:var(--burgundy); white-space:nowrap;}
+  .offer-cta:hover{text-decoration:underline;}
+  .offer-card.has-bg{border-color:rgba(247,244,238,0.18);}
+  .offer-card.has-bg h3{color:var(--cream);}
+  .offer-card.has-bg p{color:rgba(247,244,238,0.8);}
+  .offer-card.has-bg .offer-valid{color:rgba(247,244,238,0.6);}
+  .offer-card.has-bg .offer-cta, .offer-card.has-bg .offer-copy{color:var(--brass-light);}
+  .offer-card.has-bg .offer-code{background:rgba(16,20,28,0.4); border-color:rgba(247,244,238,0.3);}
+  .offer-card.has-bg .offer-code span{color:var(--cream);}
+
+  .fabrics{padding:110px 0; background:var(--paper);}
+  .fabric-row{display:grid; grid-template-columns:repeat(5, 1fr); gap:18px;}
+  .swatch{aspect-ratio:1/1.1; border-radius:3px; position:relative; display:flex; align-items:flex-end; padding:14px; overflow:hidden; box-shadow: inset 0 0 0 1px rgba(20,24,31,0.06); cursor:pointer; transition:transform .35s ease, box-shadow .35s ease;}
+  .swatch:hover{transform:translateY(-8px) scale(1.03); box-shadow:var(--shadow);}
+  .swatch.active{outline:2px solid var(--brass); outline-offset:3px;}
+  .swatch span{font-family:'JetBrains Mono', monospace; font-size:.68rem; color:var(--cream); font-weight:600; line-height:1.3; position:relative; z-index:2;}
+  .swatch::before{content:''; position:absolute; inset:0; background:repeating-linear-gradient(100deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 10px);}
+  .swatch::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.55) 100%);}
+
+  /* ---------- CONFIGURATOR ---------- */
+  .configurator{padding:110px 0; background:var(--paper-dim);}
+  .config-panel{display:grid; grid-template-columns:1fr 1.1fr; gap:0; background:var(--navy); border:2px solid var(--brass);}
+  .config-preview{padding:50px; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 30%, rgba(176,141,87,0.12), transparent 60%); position:relative;}
+  .config-preview svg{width:220px; height:340px;}
+  #suitLining, #suitJacket{ transition:fill .4s ease; }
+  #suitLapelNotch, #suitLapelPeak, #suitLapelShawl{ transition:opacity .3s ease; }
+  .config-tag{position:absolute; bottom:24px; left:24px; font-family:'JetBrains Mono', monospace; font-size:.66rem; color:var(--brass-light); letter-spacing:.06em;}
+  .config-controls{padding:50px 46px; color:var(--cream);}
+  .config-controls h2{font-size:1.7rem; margin-bottom:8px;}
+  .config-controls > p{color:rgba(247,244,238,0.6); font-size:.9rem; margin-bottom:30px;}
+  .config-group{margin-bottom:26px;}
+  .config-group .eyebrow{display:block; margin-bottom:12px;}
+  .swatch-picker{display:flex; gap:10px; flex-wrap:wrap;}
+  .swatch-dot{width:34px; height:34px; border-radius:50%; border:2px solid transparent; cursor:pointer; transition:transform .2s ease, border-color .2s ease;}
+  .swatch-dot:hover{transform:scale(1.12);}
+  .swatch-dot.active{border-color:var(--brass-light);}
+  .pill-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .pill{padding:9px 18px; border:1px solid rgba(247,244,238,0.3); border-radius:999px; font-size:.82rem; color:rgba(247,244,238,0.8); background:transparent; transition:all .25s ease;}
+  .pill:hover{border-color:var(--brass);}
+  .pill.active{background:var(--brass); color:var(--ink); border-color:var(--brass); font-weight:600;}
+  .config-summary{margin-top:30px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .config-summary .price{font-family:'JetBrains Mono', monospace; font-size:1.1rem; color:var(--brass-light); font-weight:600;}
+
+  /* ---------- WARDROBE (fitting room carousel) ---------- */
+  .wardrobe{padding:110px 0; background:var(--ink); color:var(--cream); overflow:hidden;}
+  .wardrobe .section-head h2{color:var(--cream);}
+  .wardrobe .section-head p{color:rgba(247,244,238,0.6);}
+  .wardrobe-panel{display:grid; grid-template-columns:1fr 1.15fr; background:var(--navy); border:2px solid var(--brass); position:relative;}
+  .wardrobe-preview{position:relative; padding:50px; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 20%, rgba(176,141,87,0.16), transparent 65%), linear-gradient(180deg, rgba(16,26,44,0.3), rgba(16,26,44,0.85)); touch-action:pan-y;}
+  .mirror-frame{position:relative; padding:26px 34px; border:1px solid rgba(176,141,87,0.35); border-radius:8px; background:rgba(16,26,44,0.35);}
+  .mirror-frame::before{content:''; position:absolute; inset:-1px; border-radius:8px; box-shadow:inset 0 0 40px rgba(176,141,87,0.08);}
+  .wardrobe-preview svg{width:220px; height:340px; position:relative; z-index:1;}
+  .wardrobe-nav-arrows{position:absolute; top:50%; left:14px; right:14px; display:flex; justify-content:space-between; transform:translateY(-50%); pointer-events:none; z-index:2;}
+  .wardrobe-arrow{pointer-events:auto; width:40px; height:40px; border-radius:50%; background:rgba(247,244,238,0.08); border:1px solid rgba(247,244,238,0.25); color:var(--cream); display:flex; align-items:center; justify-content:center; font-size:1.1rem; transition:all .2s ease;}
+  .wardrobe-arrow:hover{background:var(--brass); color:var(--ink); border-color:var(--brass);}
+  .wardrobe-dots{display:flex; gap:8px; justify-content:center; margin-top:24px; position:relative; z-index:1;}
+  .wardrobe-dot{width:8px; height:8px; border-radius:50%; background:rgba(247,244,238,0.25); transition:all .25s ease; cursor:pointer; border:none;}
+  .wardrobe-dot.active{background:var(--brass); width:22px; border-radius:4px;}
+  .wardrobe-info{padding:50px 46px; color:var(--cream);}
+  .wardrobe-count{font-family:'JetBrains Mono', monospace; font-size:.68rem; letter-spacing:.08em; color:rgba(247,244,238,0.5); margin-bottom:10px;}
+  .wardrobe-info h3{font-family:'Fraunces', serif; font-size:1.7rem; margin-bottom:8px;}
+  .wardrobe-tag-pill{display:inline-block; font-family:'JetBrains Mono', monospace; font-size:.62rem; letter-spacing:.08em; color:var(--brass-light); border:1px solid rgba(176,141,87,0.4); padding:3px 9px; margin-bottom:14px;}
+  .wardrobe-desc{font-size:.9rem; color:rgba(247,244,238,0.65); margin-bottom:26px; line-height:1.6;}
+  @media (max-width:980px){
+    .wardrobe-panel{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    .wardrobe-info{padding:36px 26px;}
+  }
+
+
+  /* ---------- LOOKS ---------- */
+  .looks{padding:110px 0; background:var(--paper);}
+  .look-filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:40px;}
+  .filter-btn{padding:9px 18px; border:1px solid rgba(20,24,31,0.15); border-radius:999px; font-size:.82rem; font-weight:500; background:transparent; color:var(--charcoal); transition:all .25s ease;}
+  .filter-btn:hover{border-color:var(--brass);}
+  .filter-btn.active{background:var(--navy); color:var(--cream); border-color:var(--navy);}
+  .look-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;}
+  .look-card{background:var(--cream); border:1px solid rgba(20,24,31,0.08); padding:0 0 22px; display:flex; flex-direction:column; transition:transform .4s cubic-bezier(.22,.9,.35,1), box-shadow .4s ease, opacity .35s ease;}
+  .look-card.hidden-look{opacity:0; transform:scale(.92); pointer-events:none; position:absolute; visibility:hidden;}
+  .look-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .look-visual{background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%); height:230px; position:relative; overflow:hidden; cursor:pointer;}
+  .look-visual img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .look-card:hover .look-visual img{transform:scale(1.08);}
+  .look-visual::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,26,44,0.15) 0%, rgba(16,26,44,0.55) 100%);}
+  .look-tag{position:absolute; top:14px; left:14px; font-family:'JetBrains Mono', monospace; font-size:.64rem; color:var(--brass-light); border:1px solid rgba(176,141,87,0.4); padding:3px 8px; letter-spacing:.06em; z-index:2;}
+  .look-info{padding:20px 22px 0; flex:1 1 auto; display:flex; flex-direction:column;}
+  .look-info h3{font-size:1.02rem; color:var(--ink); margin-bottom:6px;}
+  .look-info p{font-size:.82rem; color:#6b6f78; margin-bottom:12px; flex:1 1 auto;}
+  .look-price{font-family:'JetBrains Mono', monospace; font-size:.86rem; font-weight:600; color:var(--burgundy);}
+
+  /* ---------- QUOTE CAROUSEL ---------- */
+  .quote-strip{background:var(--burgundy); color:var(--cream); padding:90px 0; text-align:center; overflow:hidden;}
+  .quote-track{position:relative; min-height:170px;}
+  .quote-slide{position:absolute; inset:0; opacity:0; transform:translateX(24px); transition:opacity .6s ease, transform .6s ease; pointer-events:none;}
+  .quote-slide.active{opacity:1; transform:translateX(0); pointer-events:auto; position:relative;}
+  .quote-strip blockquote{font-family:'Fraunces', serif; font-style:italic; font-size:clamp(1.3rem, 2.8vw, 2rem); max-width:780px; margin:0 auto 20px; line-height:1.4;}
+  .quote-strip cite{font-family:'JetBrains Mono', monospace; font-size:.76rem; font-style:normal; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,244,238,0.7);}
+  .quote-dots{display:flex; gap:10px; justify-content:center; margin-top:30px;}
+  .quote-dot{width:8px; height:8px; border-radius:50%; background:rgba(247,244,238,0.3); transition:background .3s ease, transform .3s ease;}
+  .quote-dot.active{background:var(--brass-light); transform:scale(1.3);}
+
+  /* ---------- BOOKING ---------- */
+  .booking{padding:110px 0; background:var(--paper);}
+  .booking-panel{background:var(--navy); color:var(--cream); display:grid; grid-template-columns:1fr 1fr; border:2px solid var(--brass);}
+  .booking-info{padding:52px 46px; background:linear-gradient(100deg, rgba(28,43,69,0.95) 0%, rgba(28,43,69,0.85) 55%, rgba(28,43,69,0.55) 100%), url('https://images.unsplash.com/photo-1584184924103-e310d9dc82fc?auto=format&fit=crop&w=900&q=70') right center / cover no-repeat;}
+  .booking-info h2{font-size:1.9rem; margin-bottom:16px;}
+  .booking-info p{color:rgba(247,244,238,0.7); font-size:.94rem; margin-bottom:26px;}
+  .booking-info ul li{font-size:.86rem; color:rgba(247,244,238,0.85); padding:10px 0; border-top:1px solid var(--line); display:flex; gap:10px; align-items:baseline;}
+  .booking-info ul li:last-child{border-bottom:1px solid var(--line);}
+  .booking-info ul li::before{content:'✕'; color:var(--brass); font-size:.7rem;}
+  .booking-form{padding:52px 46px; background:rgba(16,26,44,0.4); border-left:1px solid var(--line); position:relative;}
+  .field{margin-bottom:22px; position:relative;}
+  .field label{display:block; font-family:'JetBrains Mono', monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--brass-light); margin-bottom:8px;}
+  .field input, .field select{width:100%; background:transparent; border:none; border-bottom:1px solid rgba(247,244,238,0.35); color:var(--cream); padding:10px 2px; font-family:'Inter', sans-serif; font-size:.92rem; transition:border-color .3s ease;}
+  .field select option{color:var(--ink);}
+  .field input::placeholder{color:rgba(247,244,238,0.35);}
+  .field input:focus, .field select:focus{outline:none; border-color:var(--brass);}
+  .field .underline-fx{position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--brass); transition:width .35s ease;}
+  .field input:focus ~ .underline-fx{width:100%;}
+  .booking-form .btn-primary{width:100%; justify-content:center; margin-top:8px; border:none;}
+  .form-note{font-size:.74rem; color:rgba(247,244,238,0.45); margin-top:14px;}
+  .form-success{display:none; text-align:center; padding:40px 0;}
+  .form-success.show{display:block;}
+  .form-success .eyebrow{display:block; margin-bottom:14px;}
+  .form-success h3{font-size:1.4rem; margin-bottom:10px;}
+  .form-success p{color:rgba(247,244,238,0.65); font-size:.88rem;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(247,244,238,0.75); padding:70px 0 30px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(247,244,238,0.1); margin-bottom:26px;}
+  .foot-grid .wordmark{color:var(--cream); margin-bottom:14px;}
+  .foot-grid p.tag{font-size:.86rem; color:rgba(247,244,238,0.5); max-width:280px;}
+  .foot-grid h4{font-family:'JetBrains Mono', monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--brass); margin-bottom:16px;}
+  .foot-grid ul li{font-size:.86rem; margin-bottom:10px; color:rgba(247,244,238,0.65);}
+  .foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:.76rem; color:rgba(247,244,238,0.4);}
+  .foot-admin-link{color:rgba(247,244,238,0.25); font-size:.7rem;}
+  .foot-admin-link:hover{color:var(--brass-light);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- BACK TO TOP ---------- */
+  .to-top{position:fixed; bottom:28px; right:28px; z-index:90; width:46px; height:46px; background:var(--brass); color:var(--ink); border-radius:50%; display:flex; align-items:center; justify-content:center; border:none; opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity .3s ease, transform .3s ease; box-shadow:0 10px 24px rgba(16,20,28,0.3);}
+  .to-top.show{opacity:1; pointer-events:auto; transform:translateY(0);}
+
+  /* ---------- OVERLAYS (product / size guide) ---------- */
+  .overlay{position:fixed; inset:0; z-index:200; background:rgba(16,20,28,0.72); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .3s ease;}
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .overlay-close{position:absolute; top:18px; right:18px; width:36px; height:36px; background:var(--ink); border:1px solid rgba(20,24,31,0.15); border-radius:50%; color:var(--cream); font-size:1rem; display:flex; align-items:center; justify-content:center; z-index:5; cursor:pointer; box-shadow:0 4px 14px rgba(16,20,28,0.35); transition:background .2s ease, transform .2s ease;}
+  .overlay-close:hover{background:var(--burgundy); transform:scale(1.06);}
+  .product-modal{background:var(--cream); max-width:920px; width:100%; max-height:90vh; overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; position:relative; transform:scale(.95); transition:transform .3s ease;}
+  .overlay.open .product-modal{transform:scale(1);}
+  .pm-media{position:relative; min-height:320px; background:var(--navy-deep); overflow:hidden;}
+  .pm-media img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0; opacity:0; transition:opacity .35s ease;}
+  .pm-media img.active{opacity:1;}
+  .pm-media .carousel-arrow{width:38px; height:38px; font-size:1.1rem;}
+  .pm-media .carousel-arrow.prev{left:16px;}
+  .pm-media .carousel-arrow.next{right:16px;}
+  .pm-media .carousel-dots{bottom:16px;}
+  .pm-info{padding:46px 40px;}
+  .pm-info h3{font-size:1.6rem; color:var(--ink); margin:12px 0 6px;}
+  .pm-price{font-family:'JetBrains Mono', monospace; font-size:1.1rem; color:var(--burgundy); font-weight:600; margin-bottom:18px;}
+  .pm-desc{font-size:.9rem; color:#5a5f68; margin-bottom:24px; line-height:1.6;}
+  .pm-row{margin-bottom:22px;}
+  .pm-row .eyebrow{display:block; margin-bottom:10px;}
+  .pm-sizes{display:flex; gap:8px; flex-wrap:wrap;}
+  .size-btn{width:44px; height:40px; border:1px solid rgba(20,24,31,0.2); background:transparent; font-family:'JetBrains Mono', monospace; font-size:.78rem; font-weight:600; color:var(--charcoal); border-radius:2px; transition:all .2s ease;}
+  .size-btn:hover{border-color:var(--brass);}
+  .size-btn.active{background:var(--navy); color:var(--cream); border-color:var(--navy);}
+  .pm-qty{display:flex; align-items:center; gap:16px;}
+  .qty-btn{width:34px; height:34px; border:1px solid rgba(20,24,31,0.2); background:transparent; font-size:1rem; color:var(--charcoal); border-radius:50%;}
+  .qty-btn:hover{border-color:var(--brass);}
+  .qty-val{font-family:'JetBrains Mono', monospace; font-weight:600; min-width:20px; text-align:center;}
+  .pm-care{font-size:.78rem; color:#8a8f98; border-top:1px solid rgba(20,24,31,0.1); padding-top:16px; margin-bottom:22px;}
+  .pm-add{width:100%; justify-content:center; border:none;}
+  .pm-size-link{display:inline-block; margin-top:10px; font-size:.76rem; color:var(--burgundy); text-decoration:underline; text-underline-offset:3px;}
+  .size-modal{background:var(--cream); max-width:640px; width:100%; max-height:85vh; overflow-y:auto; padding:46px 44px; position:relative; transform:scale(.95); transition:transform .3s ease;}
+  .overlay.open .size-modal{transform:scale(1);}
+  .size-modal h3{font-size:1.5rem; color:var(--ink); margin:10px 0 8px;}
+  .size-modal > p{font-size:.88rem; color:#5a5f68; margin-bottom:24px;}
+  .size-table{width:100%; border-collapse:collapse; font-size:.84rem;}
+  .size-table th, .size-table td{padding:12px 10px; text-align:left; border-bottom:1px solid rgba(20,24,31,0.1);}
+  .size-table th{font-family:'JetBrains Mono', monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--brass); font-weight:600;}
+  .size-note{margin-top:22px; padding:16px 18px; background:var(--paper-dim); border-left:3px solid var(--brass); font-size:.82rem; color:#5a5f68;}
+
+  /* ---------- CART DRAWER ---------- */
+  .cart-drawer{position:fixed; top:0; right:0; bottom:0; z-index:201; width:420px; max-width:92vw; background:var(--cream); box-shadow:-20px 0 50px rgba(16,20,28,0.3); transform:translateX(100%); transition:transform .35s ease; display:flex; flex-direction:column;}
+  .cart-drawer.open{transform:translateX(0);}
+  .cart-drawer-head{padding:26px 26px 20px; border-bottom:1px solid rgba(20,24,31,0.1); display:flex; align-items:center; justify-content:space-between;}
+  .cart-drawer-head h3{font-size:1.2rem; color:var(--ink);}
+  .cart-items{flex:1; overflow-y:auto; padding:10px 26px;}
+  .cart-item{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid rgba(20,24,31,0.08);}
+  .cart-item img{width:64px; height:64px; object-fit:cover; border-radius:2px; flex-shrink:0;}
+  .cart-item-info{flex:1;}
+  .cart-item-info h4{font-size:.9rem; color:var(--ink); margin-bottom:4px;}
+  .cart-item-meta{font-family:'JetBrains Mono', monospace; font-size:.72rem; color:#8a8f98; margin-bottom:6px;}
+  .cart-item-price{font-family:'JetBrains Mono', monospace; font-size:.82rem; font-weight:600; color:var(--burgundy);}
+  .cart-item-remove{background:none; border:none; color:#8a8f98; font-size:.9rem; align-self:flex-start;}
+  .cart-item-remove:hover{color:var(--burgundy);}
+  .cart-empty{padding:60px 0; text-align:center; color:#8a8f98; font-size:.88rem;}
+  .cart-footer{padding:22px 26px 26px; border-top:1px solid rgba(20,24,31,0.1);}
+  .cart-subtotal{display:flex; justify-content:space-between; margin-bottom:18px; font-size:.92rem; color:var(--ink);}
+  .cart-subtotal .amt{font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--burgundy);}
+  .cart-field{margin-bottom:12px;}
+  .cart-field input{width:100%; padding:10px 12px; border:1px solid rgba(20,24,31,0.2); font-family:'Inter', sans-serif; font-size:.86rem; border-radius:2px;}
+  .cart-field input:focus{outline:none; border-color:var(--brass);}
+  .whatsapp-btn{width:100%; justify-content:center; border:none; background:#25D366; color:#fff; margin-top:6px;}
+  .whatsapp-btn:hover{box-shadow:0 10px 24px rgba(37,211,102,0.35);}
+  .cart-note{font-size:.72rem; color:#8a8f98; margin-top:10px; text-align:center;}
+  .backdrop-dim{position:fixed; inset:0; z-index:198; background:rgba(16,20,28,0.5); opacity:0; pointer-events:none; transition:opacity .3s ease;}
+  .backdrop-dim.open{opacity:1; pointer-events:auto;}
+
+  /* =========================================================
+     ADMIN DASHBOARD
+     ========================================================= */
+  #adminView{display:none; min-height:100vh; background:var(--paper-dim); font-family:'Inter', sans-serif;}
+  .admin-topbar{background:var(--ink); color:var(--cream); padding:0 28px; height:64px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50;}
+  .admin-brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-weight:600;}
+  .admin-brand span{font-family:'JetBrains Mono', monospace; font-size:.62rem; color:var(--brass); letter-spacing:.15em;}
+  .admin-topbar-right{display:flex; align-items:center; gap:14px;}
+  .admin-mode-pill{font-family:'JetBrains Mono', monospace; font-size:.64rem; padding:5px 10px; border-radius:999px; letter-spacing:.05em;}
+  .admin-mode-pill.live{background:rgba(47,158,91,0.18); color:#7fd9a2;}
+  .admin-mode-pill.demo{background:rgba(176,141,87,0.2); color:var(--brass-light);}
+  .admin-body{display:grid; grid-template-columns:220px 1fr; min-height:calc(100vh - 64px);}
+  .admin-sidebar{background:var(--navy-deep); padding:24px 0;}
+  .admin-tab{display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; padding:13px 26px; color:rgba(247,244,238,0.65); font-size:.86rem; font-weight:500; background:none; border:none; border-left:3px solid transparent; transition:all .2s ease;}
+  .admin-tab-badge{background:var(--danger); color:#fff; font-family:'JetBrains Mono', monospace; font-size:.62rem; font-weight:700; padding:2px 7px; border-radius:999px; margin-left:8px;}
+  .order-card{border:1px solid rgba(20,24,31,0.08); border-radius:6px; background:#fff; padding:16px 18px; margin-bottom:10px;}
+  .order-card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; flex-wrap:wrap;}
+  .order-type-pill{font-family:'JetBrains Mono', monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; padding:3px 9px; border-radius:999px; background:var(--paper-dim); color:var(--charcoal); font-weight:600;}
+  .order-date{font-size:.72rem; color:#8a8f98; font-family:'JetBrains Mono', monospace;}
+  .order-contact{font-size:.86rem; color:var(--ink); font-weight:600; margin-bottom:4px;}
+  .order-details{font-size:.82rem; color:#5a5f68; line-height:1.6; margin-bottom:10px;}
+  .order-subtotal{font-family:'JetBrains Mono', monospace; font-size:.84rem; font-weight:700; color:var(--burgundy); margin-bottom:10px;}
+  .order-footer{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+  .order-status-select{padding:6px 10px; border:1px solid rgba(20,24,31,0.18); border-radius:4px; font-size:.78rem; font-family:'Inter',sans-serif; background:#fff;}
+  .order-status-select.new{border-color:var(--danger); color:var(--danger); font-weight:600;}
+  .order-status-select.contacted{border-color:var(--brass); color:var(--brass);}
+  .order-status-select.done{border-color:var(--ok); color:var(--ok);}
+
+  .admin-tab:hover{background:rgba(247,244,238,0.05); color:var(--cream);}
+  .admin-tab.active{color:var(--cream); border-left-color:var(--brass); background:rgba(176,141,87,0.1);}
+  .admin-main{padding:36px 40px; max-width:980px;}
+  .admin-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:14px;}
+  .admin-head h2{font-size:1.6rem; color:var(--ink);}
+  .admin-head p{color:#6b6f78; font-size:.86rem; margin-top:6px;}
+  .admin-panel-card{background:var(--cream); border:1px solid rgba(20,24,31,0.08); border-radius:6px; padding:26px 28px; margin-bottom:22px;}
+  .admin-panel-card h3{font-size:1rem; color:var(--ink); margin-bottom:16px; font-family:'Inter',sans-serif; font-weight:600;}
+  .admin-form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .admin-field{margin-bottom:14px;}
+  .admin-field.full{grid-column:1 / -1;}
+  .admin-field label{display:block; font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:#8a8f98; margin-bottom:6px;}
+  .admin-field input, .admin-field select, .admin-field textarea{
+    width:100%; padding:10px 12px; border:1px solid rgba(20,24,31,0.18); border-radius:4px;
+    font-family:'Inter', sans-serif; font-size:.88rem; color:var(--charcoal); background:#fff;
+  }
+  .admin-field input:focus, .admin-field select:focus, .admin-field textarea:focus{outline:none; border-color:var(--brass);}
+  .admin-field textarea{resize:vertical; min-height:70px;}
+  .admin-swatch-preview{width:36px; height:36px; border-radius:6px; border:1px solid rgba(20,24,31,0.15); display:inline-block; vertical-align:middle; margin-left:10px;}
+  .admin-actions{display:flex; gap:10px; margin-top:6px;}
+  .admin-list{display:flex; flex-direction:column; gap:10px;}
+  .admin-list-item{display:flex; align-items:center; gap:14px; padding:12px 14px; border:1px solid rgba(20,24,31,0.08); border-radius:6px; background:#fff;}
+  .admin-img-grid{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+  .admin-img-thumb{position:relative; width:64px; height:64px; border-radius:4px; overflow:hidden; border:1px solid rgba(20,24,31,0.15); background:var(--paper-dim);}
+  .admin-img-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .admin-img-remove{position:absolute; top:2px; right:2px; width:18px; height:18px; border-radius:50%; background:rgba(16,20,28,0.75); color:#fff; border:none; font-size:.6rem; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer;}
+  .admin-img-remove:hover{background:var(--burgundy);}
+  .admin-img-cover{position:absolute; left:0; right:0; bottom:0; background:rgba(16,20,28,0.75); color:var(--cream); font-size:.56rem; letter-spacing:.04em; text-transform:uppercase; text-align:center; padding:2px 0;}
+  .admin-list-item img, .admin-list-item .admin-swatch-preview{width:48px; height:48px; object-fit:cover; border-radius:4px; flex-shrink:0;}
+  .admin-list-item-body{flex:1; min-width:0;}
+  .admin-list-item-body h4{font-size:.9rem; color:var(--ink); margin-bottom:2px;}
+  .admin-list-item-body p{font-size:.76rem; color:#8a8f98; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .admin-list-item-actions{display:flex; gap:8px; flex-shrink:0;}
+  .icon-btn{width:32px; height:32px; border-radius:4px; border:1px solid rgba(20,24,31,0.15); background:#fff; display:flex; align-items:center; justify-content:center; font-size:.8rem; color:var(--charcoal); transition:all .2s ease;}
+  .icon-btn:hover{border-color:var(--brass); color:var(--brass);}
+  .icon-btn.danger:hover{border-color:var(--danger); color:var(--danger);}
+  .admin-empty{padding:30px; text-align:center; color:#8a8f98; font-size:.86rem;}
+  .admin-toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--cream); padding:12px 22px; border-radius:6px; font-size:.84rem; opacity:0; pointer-events:none; transition:all .3s ease; z-index:400; display:flex; align-items:center; gap:10px;}
+  .admin-toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .admin-toast .dot{width:8px; height:8px; border-radius:50%; background:var(--ok);}
+
+  /* ---- login gate ---- */
+  #adminLogin{min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--navy-deep);}
+  .login-box{background:var(--cream); padding:44px 40px; border-radius:6px; width:100%; max-width:360px; box-shadow:var(--shadow);}
+  .login-box .wordmark{color:var(--ink); margin-bottom:4px; justify-content:center;}
+  .login-box > p.eyebrow{text-align:center; display:block; margin-bottom:26px;}
+  .login-box .admin-field{margin-bottom:16px;}
+  .login-error{color:var(--danger); font-size:.8rem; margin-top:8px; display:none;}
+  .login-error.show{display:block;}
+  .login-note{font-size:.72rem; color:#8a8f98; margin-top:18px; text-align:center; line-height:1.5;}
+
+  @media (max-width:900px){
+    .admin-body{grid-template-columns:1fr;}
+    .admin-sidebar{display:flex; overflow-x:auto; padding:10px 16px;}
+    .admin-tab{white-space:nowrap; border-left:none; border-bottom:3px solid transparent;}
+    .admin-tab.active{border-left:none; border-bottom-color:var(--brass);}
+    .admin-form-grid{grid-template-columns:1fr;}
+    .admin-main{padding:24px 18px;}
+  }
+
+  /* ---------- RESPONSIVE (storefront) ---------- */
+  @media (max-width:980px){
+    .hero-lapel{display:none;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .offer-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .fabric-row{grid-template-columns:repeat(3,1fr);}
+    .look-grid{grid-template-columns:repeat(2,1fr);}
+    .booking-panel{grid-template-columns:1fr;}
+    .booking-form{border-left:none; border-top:1px solid var(--line);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .config-panel{grid-template-columns:1fr;}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(3){border-left:none;}
+    .product-modal{grid-template-columns:1fr;}
+    .pm-media{min-height:220px;}
+  }
+  @media (max-width:720px){
+    .nav-links{position:fixed; top:76px; left:0; right:0; flex-direction:column; align-items:flex-start; background:var(--navy-deep); padding:26px 32px; gap:22px; transform:translateY(-120%); transition:transform .35s ease; border-bottom:1px solid var(--line);}
+    .nav-links.open{transform:translateY(0);}
+    .nav-toggle{display:flex;}
+    .progress-tape{display:none;}
+    .hero{padding:150px 0 90px;}
+    .cat-grid{grid-template-columns:1fr;}
+    .offer-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .fabric-row{grid-template-columns:repeat(2,1fr);}
+    .look-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .stats .wrap{grid-template-columns:1fr 1fr;}
+    .cart-drawer{width:100vw;}
+    .announce-text{font-size:.66rem; padding:0 30px;}
+    .pm-info{padding:32px 26px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tape-track{animation:none;}
+    .reveal{transition:none; opacity:1; transform:none;}
+    .hero .eyebrow, .hero h1, .hero p.lede, .btn-row{animation:none; opacity:1;}
+    .hero-lapel path{animation:none; stroke-dashoffset:0;}
+    .pin{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div id="storefrontView">
+
+<div class="announce-bar" id="announceBar" style="display:none;">
+  <div class="announce-inner wrap">
+    <div class="announce-text" id="announceText"></div>
+    <button class="announce-close" id="announceClose" aria-label="Dismiss">✕</button>
+  </div>
+</div>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <div class="wordmark">FORMAL FRIDAY <span>EST. DHAKA</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#bespoke">Bespoke</a></li>
+      <li><a href="#fabrics">Fabrics</a></li>
+      <li><a href="#configurator">Build a suit</a></li>
+      <li><a href="#wardrobe">Wardrobe</a></li>
+      <li><a href="#looks">Looks</a></li>
+      <li><a href="#" id="sizeGuideLink">Size guide</a></li>
+      <li><a href="#booking" class="nav-cta">Book a fitting</a></li>
+    </ul>
+    <button class="cart-btn" id="cartBtn" aria-label="Open order list">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2L4 7z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="progress-tape">
+  <div class="progress-fill" id="progressFill">
+    <div class="progress-marker" id="progressMarker">0"</div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow" id="heroEyebrow">No casual. No compromise.</span>
+    <h1 id="heroHeadline">We turned <em>casual Friday</em><br>inside out.</h1>
+    <p class="lede" id="heroSub">Formal Friday cuts, tailors, and finishes formal wear only — suits, formal shirts, trousers, waistcoats, and the bespoke work in between. If it isn't formal, we don't make it.</p>
+    <div class="btn-row">
+      <a href="#collection" class="btn btn-primary magnetic">View the collection</a>
+      <a href="#booking" class="btn btn-outline magnetic">Book a fitting</a>
+    </div>
+  </div>
+  <svg class="hero-lapel" viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg">
+    <path d="M170 30 L100 90 L60 380 M170 30 L240 90 L280 380 M100 90 L140 130 L170 90 L200 130 L240 90 M60 380 L280 380"/>
+  </svg>
+  <div class="pin" style="top:18%; left:58%; animation-delay:0s;"></div>
+  <div class="pin" style="top:32%; left:72%; animation-delay:1.2s;"></div>
+  <div class="pin" style="top:60%; left:66%; animation-delay:2.1s;"></div>
+</section>
+
+<section class="stats">
+  <div class="wrap" id="statsWrap"></div>
+</section>
+
+<div class="tape" aria-hidden="true">
+  <div class="tape-track" id="tapeTrack"></div>
+</div>
+
+<section class="offers" id="offers">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Current offers</span>
+      <h2>Deals worth booking around.</h2>
+      <p>Live promotions, updated from the back office — check back before you book.</p>
+    </div>
+    <div class="offer-grid" id="offerGrid"></div>
+  </div>
+</section>
+
+<section class="categories" id="collection">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The collection</span>
+      <h2>Six garments. Zero exceptions.</h2>
+      <p>Every piece we stock earns its place in formal dress — nothing crosses over from weekend wear.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<section class="bespoke" id="bespoke">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Bespoke tailoring</span>
+      <h2>Four fittings from cloth to collar.</h2>
+      <p>Every bespoke order runs the same sequence — no step skipped, no shortcut for a rush order.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Consultation</h3><p>We talk occasion, cloth, and cut — then pick a canvas, weight, and silhouette suited to Dhaka's climate.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Measurement</h3><p>Twenty-eight points taken by hand. Your measurements are kept on file for every future order.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Cutting &amp; basting</h3><p>Your pattern is cut individually and basted for a first fitting, adjusted live on your frame.</p></div>
+      <div class="step reveal"><div class="num">04</div><h3>Final fitting</h3><p>Canvassing, buttons, and finishing are set. You leave in the garment, not with a promise to call.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="fabrics" id="fabrics">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The fabric book</span>
+      <h2>Cloth first, cut second.</h2>
+      <p>A working sample of what's currently on the shelf — click a swatch to load it into the suit builder below.</p>
+    </div>
+    <div class="fabric-row" id="fabricRow"></div>
+  </div>
+</section>
+
+<section class="configurator" id="configurator">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Build your suit</span>
+      <h2>Sketch it before we cut it.</h2>
+      <p>Pick a cloth, a lapel, and a lining — a rough preview and starting price update as you go. Final quote confirmed at consultation.</p>
+    </div>
+    <div class="config-panel reveal">
+      <div class="config-preview">
+        <span class="config-tag" id="configFabricLabel">ITALIAN WOOL — NAVY TWILL</span>
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+          <path id="suitLining" d="M100 30 L78 55 L88 260 L112 260 L122 55 Z" fill="#6e2a35"/>
+          <path id="suitJacket" d="M100 20 L55 45 L40 100 L52 105 L62 90 L58 260 L142 260 L138 90 L148 105 L160 100 L145 45 Z" fill="#1c2b45"/>
+          <g id="suitLapelNotch" opacity="1">
+            <path d="M100 20 L70 40 L88 95 L100 70 Z" fill="#101a2c"/>
+            <path d="M100 20 L130 40 L112 95 L100 70 Z" fill="#0d1524"/>
+          </g>
+          <g id="suitLapelPeak" opacity="0">
+            <path d="M100 20 L64 34 L84 96 L100 68 Z" fill="#101a2c"/>
+            <path d="M100 20 L136 34 L116 96 L100 68 Z" fill="#0d1524"/>
+            <path d="M64 34 L50 26" stroke="#0d1524" stroke-width="4"/>
+            <path d="M136 34 L150 26" stroke="#0d1524" stroke-width="4"/>
+          </g>
+          <g id="suitLapelShawl" opacity="0">
+            <path d="M100 20 C 75 24, 68 55, 86 96 L100 68 Z" fill="#101a2c"/>
+            <path d="M100 20 C 125 24, 132 55, 114 96 L100 68 Z" fill="#0d1524"/>
+          </g>
+          <circle cx="100" cy="150" r="3" fill="#b08d57"/>
+          <circle cx="100" cy="175" r="3" fill="#b08d57"/>
+          <circle cx="100" cy="200" r="3" fill="#b08d57"/>
+        </svg>
+      </div>
+      <div class="config-controls">
+        <span class="eyebrow">Live preview</span>
+        <h2 style="margin-top:10px;">Your build</h2>
+        <p>Selections carry straight into your consultation notes.</p>
+
+        <div class="config-group">
+          <span class="eyebrow">01 — Cloth</span>
+          <div class="swatch-picker" id="configSwatches"></div>
+        </div>
+
+        <div class="config-group">
+          <span class="eyebrow">02 — Lapel</span>
+          <div class="pill-row" id="configLapel">
+            <button type="button" class="pill active" data-lapel="notch" data-price="0">Notch</button>
+            <button type="button" class="pill" data-lapel="peak" data-price="1400">Peak (+৳1,400)</button>
+            <button type="button" class="pill" data-lapel="shawl" data-price="1800">Shawl (+৳1,800)</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <span class="eyebrow">03 — Lining</span>
+          <div class="swatch-picker" id="configLining">
+            <div class="swatch-dot active" style="background:#6e2a35;" data-color="#6e2a35"></div>
+            <div class="swatch-dot" style="background:#b08d57;" data-color="#b08d57"></div>
+            <div class="swatch-dot" style="background:#233042;" data-color="#233042"></div>
+            <div class="swatch-dot" style="background:#111318;" data-color="#111318"></div>
+          </div>
+        </div>
+
+        <div class="config-summary">
+          <span class="eyebrow">Starting from</span>
+          <span class="price" id="configPrice">৳ 18,500</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wardrobe" id="wardrobe">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The fitting room</span>
+      <h2>Step into the wardrobe.</h2>
+      <p>Swipe through our house silhouettes and customize each one — cloth, lapel, breast style, and fit — before it ever reaches the cutting table.</p>
+    </div>
+    <div class="wardrobe-panel reveal">
+      <div class="wardrobe-preview" id="wardrobePreview">
+        <div class="wardrobe-nav-arrows">
+          <button class="wardrobe-arrow" id="wardrobePrev" aria-label="Previous suit">‹</button>
+          <button class="wardrobe-arrow" id="wardrobeNext" aria-label="Next suit">›</button>
+        </div>
+        <div class="mirror-frame">
+          <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+            <path id="wcLining" d="M100 30 L78 55 L88 260 L112 260 L122 55 Z" fill="#6e2a35"/>
+            <path id="wcJacket" d="M100 20 L55 45 L40 100 L52 105 L62 90 L58 260 L142 260 L138 90 L148 105 L160 100 L145 45 Z" fill="#1c2b45"/>
+            <g id="wcLapelNotch" opacity="1">
+              <path d="M100 20 L70 40 L88 95 L100 70 Z" fill="#101a2c"/>
+              <path d="M100 20 L130 40 L112 95 L100 70 Z" fill="#0d1524"/>
+            </g>
+            <g id="wcLapelPeak" opacity="0">
+              <path d="M100 20 L64 34 L84 96 L100 68 Z" fill="#101a2c"/>
+              <path d="M100 20 L136 34 L116 96 L100 68 Z" fill="#0d1524"/>
+              <path d="M64 34 L50 26" stroke="#0d1524" stroke-width="4"/>
+              <path d="M136 34 L150 26" stroke="#0d1524" stroke-width="4"/>
+            </g>
+            <g id="wcLapelShawl" opacity="0">
+              <path d="M100 20 C 75 24, 68 55, 86 96 L100 68 Z" fill="#101a2c"/>
+              <path d="M100 20 C 125 24, 132 55, 114 96 L100 68 Z" fill="#0d1524"/>
+            </g>
+            <g id="wcButtonsSingle" opacity="1">
+              <circle cx="100" cy="150" r="3" fill="#b08d57"/>
+              <circle cx="100" cy="175" r="3" fill="#b08d57"/>
+              <circle cx="100" cy="200" r="3" fill="#b08d57"/>
+            </g>
+            <g id="wcButtonsDouble" opacity="0">
+              <circle cx="88" cy="145" r="3" fill="#b08d57"/>
+              <circle cx="112" cy="145" r="3" fill="#b08d57"/>
+              <circle cx="88" cy="168" r="3" fill="#b08d57"/>
+              <circle cx="112" cy="168" r="3" fill="#b08d57"/>
+              <circle cx="88" cy="191" r="3" fill="#b08d57"/>
+              <circle cx="112" cy="191" r="3" fill="#b08d57"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="wardrobe-info" id="wardrobeInfo"></div>
+    </div>
+    <div class="wardrobe-dots" id="wardrobeDots"></div>
+  </div>
+</section>
+
+<section class="looks" id="looks">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">This week's looks</span>
+      <h2>Ready-tailored, ready this Friday.</h2>
+      <p>Off-the-rack pieces finished in-house so they fit like they weren't.</p>
+    </div>
+    <div class="look-filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="suit">Suits</button>
+      <button class="filter-btn" data-filter="shirt">Shirts</button>
+      <button class="filter-btn" data-filter="waistcoat">Waistcoats</button>
+      <button class="filter-btn" data-filter="accessories">Accessories</button>
+    </div>
+    <div class="look-grid" id="lookGrid"></div>
+  </div>
+</section>
+
+<section class="quote-strip">
+  <div class="wrap">
+    <div class="quote-track" id="quoteTrack"></div>
+    <div class="quote-dots" id="quoteDots"></div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="booking-panel reveal">
+      <div class="booking-info">
+        <span class="eyebrow">Book a fitting</span>
+        <h2 style="margin-top:14px;">Come measured. Leave finished.</h2>
+        <p>Walk-ins welcome for ready-tailored pieces. Bespoke orders run by appointment so we can give your fitting the full slot it needs.</p>
+        <ul>
+          <li>No jeans, no trainers, no exceptions in the fitting room</li>
+          <li>28-point measurement kept on file for reorders</li>
+          <li>Two fittings included on every bespoke order</li>
+        </ul>
+      </div>
+      <div class="booking-form">
+        <form id="bookingForm" onsubmit="return false;">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" type="text" placeholder="Your name" required>
+            <div class="underline-fx"></div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" placeholder="+880 1XXX-XXXXXX" required>
+            <div class="underline-fx"></div>
+          </div>
+          <div class="field">
+            <label for="garment">Garment</label>
+            <select id="garment">
+              <option>Suit — bespoke</option>
+              <option>Suit — ready-tailored</option>
+              <option>Formal shirt</option>
+              <option>Waistcoat</option>
+              <option>Full formal set</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input id="date" type="date">
+          </div>
+          <button type="submit" class="btn btn-primary magnetic">Request a fitting slot</button>
+          <p class="form-note">We'll confirm by phone within one business day.</p>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <span class="eyebrow">Slot requested</span>
+          <h3>Thank you — noted.</h3>
+          <p>We'll call to confirm your fitting within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="wordmark">FORMAL FRIDAY</div>
+        <p class="tag" id="footTag">Formal wear and tailoring, made and finished in Dhaka. Nothing casual leaves this shop.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#collection">Suits</a></li>
+          <li><a href="#collection">Shirts &amp; trousers</a></li>
+          <li><a href="#looks">This week's looks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tailoring</h4>
+        <ul>
+          <li><a href="#bespoke">Bespoke process</a></li>
+          <li><a href="#fabrics">Fabric book</a></li>
+          <li><a href="#configurator">Build a suit</a></li>
+          <li><a href="#booking">Book a fitting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul id="footVisit">
+          <li id="footAddress">Gulshan Avenue, Dhaka 1212</li>
+          <li id="footPhone">+880 1XXX-XXXXXX</li>
+          <li id="footHours">Sat–Thu, 11:00–20:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Formal Friday. Formal wear only.</span>
+      <span><a href="#admin" class="foot-admin-link">Admin</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<div class="backdrop-dim" id="backdropDim"></div>
+
+<div class="overlay" id="productOverlay">
+  <div class="product-modal">
+    <button class="overlay-close" data-close="productOverlay">✕</button>
+    <div class="pm-media" id="pmMedia"></div>
+    <div class="pm-info">
+      <span class="eyebrow" id="pmEyebrow">GARMENT</span>
+      <h3 id="pmName">Product name</h3>
+      <div class="pm-price" id="pmPrice">৳ 0</div>
+      <p class="pm-desc" id="pmDesc">Description.</p>
+      <div class="pm-row">
+        <span class="eyebrow">Size</span>
+        <div class="pm-sizes" id="pmSizes"></div>
+        <a href="#" class="pm-size-link" id="pmSizeGuideOpen">Not sure of your size? See the size guide</a>
+      </div>
+      <div class="pm-row">
+        <span class="eyebrow">Quantity</span>
+        <div class="pm-qty">
+          <button class="qty-btn" id="pmQtyMinus">−</button>
+          <span class="qty-val" id="pmQtyVal">1</span>
+          <button class="qty-btn" id="pmQtyPlus">+</button>
+        </div>
+      </div>
+      <p class="pm-care" id="pmCare">Fabric and care details.</p>
+      <button class="btn btn-primary pm-add" id="pmAddBtn">Add to order</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="sizeOverlay">
+  <div class="size-modal">
+    <button class="overlay-close" data-close="sizeOverlay">✕</button>
+    <span class="eyebrow">Size guide</span>
+    <h3>Find your fit</h3>
+    <p>Approximate ready-tailored sizing in centimetres. All ready-tailored pieces are finished free of charge to your exact measurements after purchase.</p>
+    <table class="size-table">
+      <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Height</th></tr></thead>
+      <tbody>
+        <tr><td>S</td><td>90–94</td><td>76–80</td><td>165–172</td></tr>
+        <tr><td>M</td><td>95–99</td><td>81–85</td><td>170–177</td></tr>
+        <tr><td>L</td><td>100–104</td><td>86–91</td><td>175–182</td></tr>
+        <tr><td>XL</td><td>105–110</td><td>92–98</td><td>178–185</td></tr>
+      </tbody>
+    </table>
+    <div class="size-note">Between sizes, or want a fully bespoke pattern instead? <a href="#booking" data-close="sizeOverlay" style="color:var(--burgundy); text-decoration:underline;">Book a 28-point fitting</a> and skip the guesswork entirely.</div>
+  </div>
+</div>
+
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-head">
+    <h3>Your order</h3>
+    <button class="overlay-close" style="position:static;" data-close="cartDrawer">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Nothing added yet — quick view any piece to add it here.</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>Subtotal</span><span class="amt" id="cartSubtotal">৳ 0</span></div>
+    <div class="cart-field"><input type="text" id="cartName" placeholder="Your name"></div>
+    <div class="cart-field"><input type="tel" id="cartPhone" placeholder="+880 1XXX-XXXXXX"></div>
+    <button class="btn whatsapp-btn" id="cartWhatsapp">Send order via WhatsApp</button>
+    <p class="cart-note">Opens WhatsApp with your order prefilled — we confirm price and delivery there.</p>
+  </div>
+</div>
+
+</div><!-- /storefrontView -->
+
+<div id="adminView">
+  <div id="adminLogin">
+    <div class="login-box">
+      <div class="wordmark">FORMAL FRIDAY</div>
+      <p class="eyebrow">Admin access</p>
+      <div class="admin-field">
+        <label for="adminPass">Password</label>
+        <input type="password" id="adminPass" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary" id="adminLoginBtn" style="width:100%; justify-content:center; border:none;">Enter dashboard</button>
+      <p class="login-error" id="loginError">Incorrect password. Try again.</p>
+      <p class="login-note">Demo password: <strong>formalfriday</strong><br>This is a client-side gate for staging only — not real authentication.</p>
+    </div>
+  </div>
+
+  <div id="adminDashboard" style="display:none;">
+    <div class="admin-topbar">
+      <div class="admin-brand">FORMAL FRIDAY <span>ADMIN</span></div>
+      <div class="admin-topbar-right">
+        <span class="admin-mode-pill" id="storageModePill">…</span>
+        <a href="#collection" class="btn btn-sm btn-outline" id="viewLiveSiteBtn" style="color:var(--ink); border-color:rgba(20,24,31,0.25);">View live site</a>
+        <button class="btn btn-sm btn-danger" id="adminLogoutBtn" style="border:none;">Log out</button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <div class="admin-sidebar">
+        <button class="admin-tab" data-tab="orders">Orders <span class="admin-tab-badge" id="ordersTabBadge" style="display:none;">0</span></button>
+        <button class="admin-tab" data-tab="analytics">Analytics</button>
+        <button class="admin-tab active" data-tab="products">Products</button>
+        <button class="admin-tab" data-tab="fabrics">Fabrics</button>
+        <button class="admin-tab" data-tab="looks">Looks</button>
+        <button class="admin-tab" data-tab="wardrobe">Wardrobe</button>
+        <button class="admin-tab" data-tab="offers">Offers</button>
+        <button class="admin-tab" data-tab="reviews">Reviews</button>
+        <button class="admin-tab" data-tab="settings">Site Settings</button>
+      </div>
+      <div class="admin-main" id="adminMain"></div>
+    </div>
+  </div>
+</div>
+
+<div class="admin-toast" id="adminToast"><span class="dot"></span><span id="adminToastMsg">Saved</span></div>
+<script>
+/* =========================================================
+   DATA LAYER — defaults, storage (shared, persists site-wide)
+   ========================================================= */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STORAGE_AVAILABLE = typeof window.storage !== 'undefined';
+const ADMIN_PASSWORD = 'formalfriday'; // client-side gate only — not real security
+
+const ICONS = {
+  suit: '<path d="M14 8l10 6 10-6 8 8-6 6v22H12V22L6 16z"/><path d="M20 8l4 4 4-4"/>',
+  blazer: '<rect x="10" y="10" width="28" height="30" rx="2"/><path d="M18 10v6l6 4 6-4v-6"/>',
+  shirt: '<path d="M12 10h24v28H12z"/><path d="M24 10v8l-4-3-4 3v-8"/><path d="M12 18h24"/>',
+  trousers: '<path d="M14 10h20l-2 30H16z"/><path d="M14 10l10-4 10 4"/>',
+  waistcoat: '<path d="M14 8h20v10c0 12-6 20-10 22-4-2-10-10-10-22z"/>',
+  tie: '<path d="M24 8l3 6-3 22-3-22z"/><circle cx="24" cy="10" r="3"/>',
+  default: '<circle cx="24" cy="24" r="16"/>'
+};
+
+const DEFAULT_PRODUCTS = [
+  { id:'p-suit', name:'Suits', category:'Suit', icon:'suit', price:18500, status:'in-stock', img:'https://images.unsplash.com/photo-1600091166971-7f9faad6c1e2?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1600091166971-7f9faad6c1e2?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1603394151492-5e9b974b090b?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&w=900&q=75'], desc:'Two- and three-piece, single- and double-breasted. Cut from house canvassing, finished by hand.', care:'Italian wool blend · dry clean only · free finishing to your measurements included.', sizes:'S,M,L,XL' },
+  { id:'p-blazer', name:'Blazers & Sport Coats', category:'Blazer', icon:'blazer', price:9800, status:'in-stock', img:'https://images.unsplash.com/photo-1598915850252-fb07ad1e6768?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1598915850252-fb07ad1e6768?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1584184924103-e310d9dc82fc?auto=format&fit=crop&w=900&q=75'], desc:'Structured or unstructured, for the desk and the boardroom. Never for the beach.', care:'Wool-blend twill · dry clean only · half-canvas construction.', sizes:'S,M,L,XL' },
+  { id:'p-shirt', name:'Formal Shirts', category:'Shirt', icon:'shirt', price:2400, status:'in-stock', img:'https://images.unsplash.com/photo-1591944489410-16ec1074a18e?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1591944489410-16ec1074a18e?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1666852327656-5e9fd213209b?auto=format&fit=crop&w=900&q=75'], desc:'Two-fold and 100s-count poplin, spread and cutaway collars, French or barrel cuff.', care:'100% cotton poplin · machine wash cold · iron while damp.', sizes:'S,M,L,XL' },
+  { id:'p-trousers', name:'Trousers', category:'Trousers', icon:'trousers', price:3600, status:'in-stock', img:'https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=900&q=75'], desc:'Tailored break, real waistband, no drawstring in the building — ever.', care:'Wool-blend · dry clean recommended · hemmed to your break free.', sizes:'S,M,L,XL' },
+  { id:'p-waistcoat', name:'Waistcoats', category:'Waistcoat', icon:'waistcoat', price:4200, status:'in-stock', img:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1546572797-e8c933a75a1f?auto=format&fit=crop&w=900&q=75'], desc:'Matched to the suit or worn as contrast. Backed in silk, buttoned in horn.', care:'Wool face, silk back · dry clean only · horn buttons.', sizes:'S,M,L,XL' },
+  { id:'p-accessories', name:'Accessories', category:'Accessories', icon:'tie', price:900, status:'in-stock', img:'https://images.unsplash.com/photo-1558545541-c8e2470bbf71?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1558545541-c8e2470bbf71?auto=format&fit=crop&w=900&q=75'], desc:'Ties, pocket squares, cufflinks, braces. The last five percent that finishes the look.', care:'Silk / cotton blends · spot clean · one size.', sizes:'One size' }
+];
+
+const DEFAULT_FABRICS = [
+  { id:'f-navy', name:'Italian Wool', subtitle:'Navy Twill', color:'#1c2b45' },
+  { id:'f-charcoal', name:'English Flannel', subtitle:'Charcoal', color:'#3a3a3a' },
+  { id:'f-oxblood', name:'Merino Blend', subtitle:'Oxblood', color:'#6e2a35' },
+  { id:'f-sand', name:'Egyptian Cotton', subtitle:'Poplin, Sand', color:'#8a8570' },
+  { id:'f-slate', name:'Birdseye Wool', subtitle:'Slate Blue', color:'#22303f' }
+];
+
+const DEFAULT_LOOKS = [
+  { id:'l-navy', tag:'BOARDROOM', name:'Navy Twill Two-Piece', filterCat:'suit', price:21900, status:'in-stock', img:'https://images.unsplash.com/photo-1603394151492-5e9b974b090b?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1603394151492-5e9b974b090b?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1600091166971-7f9faad6c1e2?auto=format&fit=crop&w=900&q=75'], desc:'Single-breasted, notch lapel, half-canvas', care:'Italian wool twill · dry clean only · half-canvas construction.', sizes:'S,M,L,XL' },
+  { id:'l-oxblood', tag:'EVENING', name:'Oxblood Waistcoat Set', filterCat:'waistcoat', price:26400, status:'in-stock', img:'https://images.unsplash.com/photo-1546572797-e8c933a75a1f?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1546572797-e8c933a75a1f?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=75'], desc:'Three-piece, peak lapel, silk-backed vest', care:'Merino wool blend · dry clean only · silk-backed vest.', sizes:'S,M,L,XL' },
+  { id:'l-slate', tag:'OFFICE', name:'Slate Blue Shirt & Trouser', filterCat:'shirt', price:6000, status:'in-stock', img:'https://images.unsplash.com/photo-1666852327656-5e9fd213209b?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1666852327656-5e9fd213209b?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1591944489410-16ec1074a18e?auto=format&fit=crop&w=900&q=75'], desc:'Spread collar, French cuff, tailored break', care:'Cotton poplin shirt, wool-blend trouser · dry clean trouser, machine wash shirt.', sizes:'S,M,L,XL' },
+  { id:'l-charcoal', tag:'CEREMONY', name:'Charcoal Three-Piece', filterCat:'suit', price:29800, status:'in-stock', img:'https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&w=900&q=75', images:['https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&w=900&q=75','https://images.unsplash.com/photo-1600091166971-7f9faad6c1e2?auto=format&fit=crop&w=900&q=75'], desc:'Double-breasted vest, silk tie & pocket square set', care:'English flannel · dry clean only · includes tie and pocket square.', sizes:'S,M,L,XL' }
+];
+
+const DEFAULT_REVIEWS = [
+  { id:'r1', quote:"They measured me on a Tuesday, called it a house rule that nothing leaves half-finished, and the jacket fit before the first fitting was even over.", cite:'Fitting notes, Gulshan atelier' },
+  { id:'r2', quote:"I asked for one shortcut on a rush order. They gave me a later date instead. The suit was worth the wait.", cite:'Corporate client, bespoke order' },
+  { id:'r3', quote:"No casual rack to get distracted by. You walk in knowing exactly what kind of shop this is.", cite:'First-time visitor, ready-tailored' }
+];
+
+const DEFAULT_WARDROBE = [
+  { id:'w-navy', name:'Classic Navy Two-Piece', tag:'SIGNATURE', desc:'Our most-ordered silhouette — single-breasted, half-canvas, cut close through the waist without pulling at the button.', basePrice:18500, status:'in-stock', silhouette:'single', defaultLapel:'notch' },
+  { id:'w-charcoal', name:'Double-Breasted Charcoal', tag:'BOLD', desc:'Six-button front, peak lapel as standard. Built for a room you want to command, not just enter.', basePrice:22500, status:'in-stock', silhouette:'double', defaultLapel:'peak' },
+  { id:'w-ivory', name:'Ivory Evening Three-Piece', tag:'EVENING', desc:'Shawl lapel, silk-faced, cut for receptions and late nights. Pairs with the oxblood or black lining.', basePrice:27500, status:'in-stock', silhouette:'single', defaultLapel:'shawl' },
+  { id:'w-slate', name:'Slate Business Two-Piece', tag:'OFFICE', desc:'The five-day suit. Breathable wool-blend, notch lapel, finished for a Dhaka office week.', basePrice:19500, status:'in-stock', silhouette:'single', defaultLapel:'notch' }
+];
+
+const DEFAULT_OFFERS = [
+  { id:'o-eid', title:'Eid Formal — 15% off all suits', badge:'15% OFF', code:'EID15', img:'https://images.unsplash.com/photo-1594938291221-94f18cbb5660?auto=format&fit=crop&w=1000&q=70', desc:'Book your bespoke or ready-tailored suit before Eid and take 15% off the final price.', validText:'Ends 30 Sept', ctaLabel:'Book a fitting', ctaLink:'#booking', featured:'yes', status:'active' },
+  { id:'o-friend', title:'Bring a friend, both save', badge:'10% OFF', code:'FRIEND10', img:'', desc:'Refer a friend for their first bespoke order — you both get 10% off the final price.', validText:'Ongoing', ctaLabel:'Book a fitting', ctaLink:'#booking', featured:'no', status:'active' },
+  { id:'o-wardrobe', title:'Free lining upgrade', badge:'FREE UPGRADE', code:'', img:'', desc:'Build a suit in the Wardrobe this month and get a complimentary silk lining upgrade.', validText:'This month only', ctaLabel:'Build a suit', ctaLink:'#wardrobe', featured:'no', status:'active' }
+];
+
+const DEFAULT_SETTINGS = {
+  heroEyebrow:'No casual. No compromise.',
+  heroHeadline:'We turned <em>casual Friday</em><br>inside out.',
+  heroSub:"Formal Friday cuts, tailors, and finishes formal wear only — suits, formal shirts, trousers, waistcoats, and the bespoke work in between. If it isn't formal, we don't make it.",
+  stat1Num:'14', stat1Label:'Years cutting formal wear',
+  stat2Num:'3200+', stat2Label:'Garments tailored',
+  stat3Num:'28', stat3Label:'Point measurement',
+  stat4Num:'0', stat4Label:'Casual garments sold',
+  whatsappNumber:'8801XXXXXXXXX',
+  phone:'+880 1XXX-XXXXXX',
+  address:'Gulshan Avenue, Dhaka 1212',
+  hours:'Sat–Thu, 11:00–20:00',
+  footerTag:'Formal wear and tailoring, made and finished in Dhaka. Nothing casual leaves this shop.',
+  suitBuilderBasePrice:'18500'
+};
+
+let DATA = {
+  products: [],
+  fabrics: [],
+  looks: [],
+  reviews: [],
+  wardrobe: [],
+  offers: [],
+  orders: [],
+  analytics: {},
+  settings: {}
+};
+
+function cloneDefaults(){
+  return {
+    products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+    fabrics: JSON.parse(JSON.stringify(DEFAULT_FABRICS)),
+    looks: JSON.parse(JSON.stringify(DEFAULT_LOOKS)),
+    reviews: JSON.parse(JSON.stringify(DEFAULT_REVIEWS)),
+    wardrobe: JSON.parse(JSON.stringify(DEFAULT_WARDROBE)),
+    offers: JSON.parse(JSON.stringify(DEFAULT_OFFERS)),
+    orders: [],
+    analytics: { views:{}, adds:{} },
+    settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS))
+  };
+}
+
+async function storageGet(key){
+  if (!STORAGE_AVAILABLE) return null;
+  try {
+    const res = await window.storage.get(key, true);
+    return res ? JSON.parse(res.value) : null;
+  } catch (e) { return null; }
+}
+async function storageSet(key, value){
+  if (!STORAGE_AVAILABLE) return false;
+  try {
+    const res = await window.storage.set(key, JSON.stringify(value), true);
+    return !!res;
+  } catch (e) { return false; }
+}
+
+async function loadData(){
+  const fallback = cloneDefaults();
+  const [products, fabrics, looks, reviews, wardrobe, offers, orders, analytics, settings] = await Promise.all([
+    storageGet('ff_products'), storageGet('ff_fabrics'), storageGet('ff_looks'),
+    storageGet('ff_reviews'), storageGet('ff_wardrobe'), storageGet('ff_offers'), storageGet('ff_orders'),
+    storageGet('ff_analytics'), storageGet('ff_settings')
+  ]);
+  DATA.products = products || fallback.products;
+  DATA.fabrics = fabrics || fallback.fabrics;
+  DATA.looks = looks || fallback.looks;
+  DATA.reviews = reviews || fallback.reviews;
+  DATA.wardrobe = wardrobe || fallback.wardrobe;
+  DATA.offers = offers || fallback.offers;
+  DATA.orders = orders || fallback.orders;
+  DATA.analytics = analytics || fallback.analytics;
+  DATA.settings = settings ? Object.assign({}, fallback.settings, settings) : fallback.settings;
+
+  if (STORAGE_AVAILABLE) {
+    if (!products) storageSet('ff_products', DATA.products);
+    if (!fabrics) storageSet('ff_fabrics', DATA.fabrics);
+    if (!looks) storageSet('ff_looks', DATA.looks);
+    if (!reviews) storageSet('ff_reviews', DATA.reviews);
+    if (!wardrobe) storageSet('ff_wardrobe', DATA.wardrobe);
+    if (!offers) storageSet('ff_offers', DATA.offers);
+    if (!orders) storageSet('ff_orders', DATA.orders);
+    if (!analytics) storageSet('ff_analytics', DATA.analytics);
+    if (!settings) storageSet('ff_settings', DATA.settings);
+  }
+}
+
+async function saveCollection(key){
+  const map = { products:'ff_products', fabrics:'ff_fabrics', looks:'ff_looks', reviews:'ff_reviews', wardrobe:'ff_wardrobe', offers:'ff_offers', orders:'ff_orders', analytics:'ff_analytics', settings:'ff_settings' };
+  await storageSet(map[key], DATA[key]);
+}
+
+function logOrder(order){
+  DATA.orders.unshift(Object.assign({ id: uid('ord'), createdAt: new Date().toISOString(), status:'new' }, order));
+  if (DATA.orders.length > 200) DATA.orders = DATA.orders.slice(0, 200); // keep the inbox from growing forever
+  saveCollection('orders');
+  if (typeof updateOrdersBadge === 'function') updateOrdersBadge();
+}
+
+function trackView(id){
+  if (!id) return;
+  DATA.analytics.views[id] = (DATA.analytics.views[id] || 0) + 1;
+  saveCollection('analytics');
+}
+function trackAdd(id){
+  if (!id) return;
+  DATA.analytics.adds[id] = (DATA.analytics.adds[id] || 0) + 1;
+  saveCollection('analytics');
+}
+
+function uid(prefix){ return prefix + '-' + Math.random().toString(36).slice(2, 9); }
+function bdt(n){ n = parseInt(n, 10) || 0; return '৳ ' + n.toLocaleString('en-US'); }
+</script>
+<script>
+/* =========================================================
+   STOREFRONT RENDERING
+   ========================================================= */
+let COMBINED = {}; // unified lookup of products + looks, keyed by id, for cart/quickview
+
+function buildCombined(){
+  COMBINED = {};
+  const imgsOf = (item) => (item.images && item.images.length) ? item.images : (item.img ? [item.img] : []);
+  DATA.products.forEach(p => { COMBINED[p.id] = { name:p.name, category:p.category, price:p.price, img:p.img, images:imgsOf(p), desc:p.desc, care:p.care, status:p.status || 'in-stock', sizes:(p.sizes||'S,M,L,XL').split(',').map(s=>s.trim()).filter(Boolean) }; });
+  DATA.looks.forEach(l => { COMBINED[l.id] = { name:l.name, category:l.tag || 'Look', price:l.price, img:l.img, images:imgsOf(l), desc:l.desc, care:l.care, status:l.status || 'in-stock', sizes:(l.sizes||'S,M,L,XL').split(',').map(s=>s.trim()).filter(Boolean) }; });
+}
+
+function statusBadge(status){
+  if (status === 'made-to-order') return '<span class="stock-badge made-to-order">Made to order</span>';
+  if (status === 'sold-out') return '<span class="stock-badge sold-out">Sold out</span>';
+  return '';
+}
+
+function observeReveals(container){
+  const els = container.querySelectorAll('.reveal');
+  els.forEach(el => revealObserver.observe(el));
+}
+
+function renderSettings(){
+  const s = DATA.settings;
+  document.getElementById('heroEyebrow').textContent = s.heroEyebrow;
+  document.getElementById('heroHeadline').innerHTML = s.heroHeadline;
+  document.getElementById('heroSub').textContent = s.heroSub;
+  document.getElementById('footTag').textContent = s.footerTag;
+  document.getElementById('footAddress').textContent = s.address;
+  document.getElementById('footPhone').textContent = s.phone;
+  document.getElementById('footHours').textContent = s.hours;
+
+  const statsWrap = document.getElementById('statsWrap');
+  const statDefs = [
+    [s.stat1Num, s.stat1Label], [s.stat2Num, s.stat2Label],
+    [s.stat3Num, s.stat3Label], [s.stat4Num, s.stat4Label]
+  ];
+  statsWrap.innerHTML = statDefs.map(([num, label]) => {
+    const match = String(num).match(/^(\d+)(.*)$/);
+    const digits = match ? match[1] : '0';
+    const suffix = match ? match[2] : '';
+    return `<div class="stat"><div class="num" data-count="${digits}" data-suffix="${suffix}">0</div><div class="lbl">${label}</div></div>`;
+  }).join('');
+
+  document.getElementById('configPrice').textContent = bdt(s.suitBuilderBasePrice);
+}
+
+/* ---- shared image carousel (product/look cards + quick view) ---- */
+function mediaCarouselHtml(images, name){
+  const imgs = images && images.length ? images : [''];
+  const track = imgs.map((src, i) => `<img src="${src}" alt="${escapeHtml(name || '')}" loading="lazy" class="${i === 0 ? 'active' : ''}">`).join('');
+  const nav = imgs.length > 1 ? `
+    <button type="button" class="carousel-arrow prev" data-carousel-prev aria-label="Previous photo">‹</button>
+    <button type="button" class="carousel-arrow next" data-carousel-next aria-label="Next photo">›</button>
+    <div class="carousel-dots">${imgs.map((_, i) => `<button type="button" data-carousel-dot="${i}" class="${i === 0 ? 'active' : ''}" aria-label="Photo ${i + 1}"></button>`).join('')}</div>` : '';
+  return `<div class="media-carousel-track">${track}</div>${nav}`;
+}
+function wireCardCarousels(container){
+  container.querySelectorAll('.cat-media, .look-visual, .pm-media').forEach(media => {
+    const imgs = media.querySelectorAll('.media-carousel-track img');
+    if (imgs.length < 2) return;
+    let idx = 0;
+    const dots = media.querySelectorAll('[data-carousel-dot]');
+    const show = (i) => {
+      idx = (i + imgs.length) % imgs.length;
+      imgs.forEach((img, j) => img.classList.toggle('active', j === idx));
+      dots.forEach((d, j) => d.classList.toggle('active', j === idx));
+    };
+    const prevBtn = media.querySelector('[data-carousel-prev]');
+    const nextBtn = media.querySelector('[data-carousel-next]');
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
+    dots.forEach((d, j) => d.addEventListener('click', (e) => { e.stopPropagation(); show(j); }));
+  });
+}
+
+function renderProducts(){
+  const grid = document.getElementById('catGrid');
+  if (DATA.products.length === 0) {
+    grid.innerHTML = '<div class="admin-empty" style="grid-column:1/-1;">No products yet — add some from the admin panel.</div>';
+    return;
+  }
+  grid.innerHTML = DATA.products.map(p => {
+    const soldOut = p.status === 'sold-out';
+    return `
+    <div class="cat-card reveal tilt${soldOut ? ' is-sold-out' : ''}" data-product="${p.id}">
+      <div class="fold"></div>
+      <div class="cat-media">
+        <div class="cat-media-inner">
+          ${mediaCarouselHtml(p.images, p.name)}
+          ${statusBadge(p.status)}
+          <button class="quick-view" data-open="${p.id}"><span>Quick view</span></button>
+        </div>
+        <svg class="cat-icon" viewBox="0 0 48 48">${ICONS[p.icon] || ICONS.default}</svg>
+      </div>
+      <div class="cat-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+      </div>
+      <span class="cat-price">FROM ${bdt(p.price)}</span>
+      <button class="add-to-order-mini" data-quickadd="${p.id}" ${soldOut ? 'disabled' : ''}>${soldOut ? 'Sold out' : 'Add to order'}</button>
+    </div>
+  `;}).join('');
+  observeReveals(grid);
+  wireTilt(grid.querySelectorAll('.tilt'));
+  wireQuickViewButtons(grid);
+  wireCardCarousels(grid);
+}
+
+function renderFabrics(){
+  const row = document.getElementById('fabricRow');
+  const configSwatches = document.getElementById('configSwatches');
+  if (DATA.fabrics.length === 0) {
+    row.innerHTML = '<div class="admin-empty" style="grid-column:1/-1;">No fabrics yet — add some from the admin panel.</div>';
+    configSwatches.innerHTML = '';
+    return;
+  }
+  row.innerHTML = DATA.fabrics.map(f => `
+    <div class="swatch reveal" data-color="${f.color}" data-fabric="${f.name} — ${f.subtitle}" style="background:${f.color};">
+      <span>${f.name}<br>${f.subtitle}</span>
+    </div>
+  `).join('');
+  observeReveals(row);
+
+  configSwatches.innerHTML = DATA.fabrics.map((f, i) => `
+    <div class="swatch-dot${i === 0 ? ' active' : ''}" style="background:${f.color};" data-color="${f.color}" data-name="${f.name} — ${f.subtitle}"></div>
+  `).join('');
+
+  // wire fabric library clicks
+  row.querySelectorAll('.swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      row.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      applyFabricToBuilder(sw.dataset.color, sw.dataset.fabric);
+      configSwatches.querySelectorAll('.swatch-dot').forEach(d => d.classList.toggle('active', d.dataset.color === sw.dataset.color));
+      document.getElementById('configurator').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+  // wire builder swatch picker
+  configSwatches.querySelectorAll('.swatch-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      configSwatches.querySelectorAll('.swatch-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      applyFabricToBuilder(dot.dataset.color, dot.dataset.name);
+      row.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.color === dot.dataset.color));
+    });
+  });
+  // set initial builder fabric + label
+  if (DATA.fabrics[0]) applyFabricToBuilder(DATA.fabrics[0].color, DATA.fabrics[0].name + ' — ' + DATA.fabrics[0].subtitle);
+}
+
+function applyFabricToBuilder(color, label){
+  const suitJacket = document.getElementById('suitJacket');
+  const configFabricLabel = document.getElementById('configFabricLabel');
+  if (suitJacket) suitJacket.setAttribute('fill', color);
+  if (configFabricLabel && label) configFabricLabel.textContent = label.toUpperCase();
+}
+
+function renderLooks(){
+  const grid = document.getElementById('lookGrid');
+  if (DATA.looks.length === 0) {
+    grid.innerHTML = '<div class="admin-empty" style="grid-column:1/-1;">No looks yet — add some from the admin panel.</div>';
+    return;
+  }
+  grid.innerHTML = DATA.looks.map(l => {
+    const soldOut = l.status === 'sold-out';
+    return `
+    <div class="look-card reveal${soldOut ? ' is-sold-out' : ''}" data-cat="${l.filterCat}" data-product="${l.id}">
+      <div class="look-visual">
+        ${mediaCarouselHtml(l.images, l.name)}
+        <span class="look-tag">${l.tag}</span>
+        ${statusBadge(l.status)}
+        <button class="quick-view" data-open="${l.id}"><span>Quick view</span></button>
+      </div>
+      <div class="look-info">
+        <h3>${l.name}</h3>
+        <p>${l.desc}</p>
+        <span class="look-price">${bdt(l.price)}</span>
+        <button class="add-to-order-mini" data-quickadd="${l.id}" ${soldOut ? 'disabled' : ''}>${soldOut ? 'Sold out' : 'Add to order'}</button>
+      </div>
+    </div>
+  `;}).join('');
+  observeReveals(grid);
+  wireQuickViewButtons(grid);
+  wireCardCarousels(grid);
+
+  const activeFilter = document.querySelector('.filter-btn.active');
+  const f = activeFilter ? activeFilter.dataset.filter : 'all';
+  grid.querySelectorAll('.look-card').forEach(card => {
+    card.classList.toggle('hidden-look', !(f === 'all' || card.dataset.cat === f));
+  });
+}
+
+let quoteIndex = 0;
+let quoteTimer = null;
+function renderReviews(){
+  const track = document.getElementById('quoteTrack');
+  const dotsWrap = document.getElementById('quoteDots');
+  if (DATA.reviews.length === 0) {
+    track.innerHTML = '<div class="quote-slide active"><blockquote>Reviews will appear here once added from the admin panel.</blockquote></div>';
+    dotsWrap.innerHTML = '';
+    return;
+  }
+  quoteIndex = 0;
+  track.innerHTML = DATA.reviews.map((r, i) => `
+    <div class="quote-slide${i === 0 ? ' active' : ''}">
+      <blockquote>"${r.quote}"</blockquote>
+      <cite>— ${r.cite}</cite>
+    </div>
+  `).join('');
+  dotsWrap.innerHTML = DATA.reviews.map((_, i) => `<div class="quote-dot${i === 0 ? ' active' : ''}"></div>`).join('');
+  const dots = dotsWrap.querySelectorAll('.quote-dot');
+  dots.forEach((dot, i) => dot.addEventListener('click', () => showQuote(i)));
+
+  if (quoteTimer) clearInterval(quoteTimer);
+  if (DATA.reviews.length > 1) {
+    quoteTimer = setInterval(() => showQuote((quoteIndex + 1) % DATA.reviews.length), 6000);
+  }
+}
+function showQuote(i){
+  const slides = document.querySelectorAll('.quote-slide');
+  const dots = document.querySelectorAll('.quote-dot');
+  if (!slides[i]) return;
+  slides[quoteIndex] && slides[quoteIndex].classList.remove('active');
+  dots[quoteIndex] && dots[quoteIndex].classList.remove('active');
+  quoteIndex = i;
+  slides[quoteIndex].classList.add('active');
+  dots[quoteIndex] && dots[quoteIndex].classList.add('active');
+}
+
+function renderStorefront(){
+  buildCombined();
+  renderSettings();
+  renderOffers();
+  renderProducts();
+  renderFabrics();
+  renderLooks();
+  renderReviews();
+  renderWardrobe();
+  runStatCounters();
+}
+
+/* =========================================================
+   OFFERS — announcement bar + offers grid
+   ========================================================= */
+let announceDismissed = false;
+let announceIndex = 0;
+let announceTimer = null;
+
+function renderOffers(){
+  const activeOffers = DATA.offers.filter(o => o.status === 'active');
+  const offersSection = document.getElementById('offers');
+  const grid = document.getElementById('offerGrid');
+
+  if (activeOffers.length === 0) {
+    offersSection.style.display = 'none';
+  } else {
+    offersSection.style.display = '';
+    grid.innerHTML = activeOffers.map(o => {
+      const hasBg = !!o.img;
+      const bgStyle = hasBg
+        ? ` style="background-image:linear-gradient(180deg, rgba(16,20,28,0.35), rgba(16,20,28,0.88)), url('${escapeHtml(o.img)}'); background-size:cover; background-position:center;"`
+        : '';
+      return `
+      <div class="offer-card reveal${hasBg ? ' has-bg' : ''}"${bgStyle}>
+        <span class="offer-badge">${escapeHtml(o.badge)}</span>
+        <h3>${escapeHtml(o.title)}</h3>
+        <p>${escapeHtml(o.desc)}</p>
+        ${o.code ? `<div class="offer-code"><span>${escapeHtml(o.code)}</span><button class="offer-copy" data-copy="${escapeHtml(o.code)}">Copy code</button></div>` : ''}
+        <div class="offer-footer">
+          <span class="offer-valid">${escapeHtml(o.validText || '')}</span>
+          <a href="${escapeHtml(o.ctaLink || '#booking')}" class="offer-cta">${escapeHtml(o.ctaLabel || 'View')} →</a>
+        </div>
+      </div>
+    `;}).join('');
+    observeReveals(grid);
+    grid.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const code = btn.dataset.copy;
+        const done = () => { const old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = old; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done).catch(done);
+        else done();
+      });
+    });
+  }
+
+  renderAnnounceBar(activeOffers.filter(o => o.featured === 'yes'));
+}
+
+function renderAnnounceBar(featuredOffers){
+  const bar = document.getElementById('announceBar');
+  const text = document.getElementById('announceText');
+  if (announceTimer) { clearInterval(announceTimer); announceTimer = null; }
+
+  if (announceDismissed || featuredOffers.length === 0) {
+    bar.style.display = 'none';
+    updateHeaderOffset();
+    return;
+  }
+  bar.style.display = 'block';
+  announceIndex = 0;
+
+  function paint(){
+    const o = featuredOffers[announceIndex];
+    let html = '<strong>' + escapeHtml(o.badge) + '</strong> — ' + escapeHtml(o.title);
+    if (o.code) html += ' · code <strong>' + escapeHtml(o.code) + '</strong>';
+    text.innerHTML = html;
+    text.dataset.link = o.ctaLink || '#booking';
+  }
+  paint();
+  updateHeaderOffset();
+
+  if (featuredOffers.length > 1 && !reduceMotion) {
+    announceTimer = setInterval(() => {
+      text.style.opacity = '0';
+      setTimeout(() => {
+        announceIndex = (announceIndex + 1) % featuredOffers.length;
+        paint();
+        text.style.opacity = '1';
+      }, 300);
+    }, 5000);
+  }
+}
+
+document.getElementById('announceText').addEventListener('click', () => {
+  const link = document.getElementById('announceText').dataset.link;
+  if (link) document.querySelector(link)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+});
+document.getElementById('announceClose').addEventListener('click', () => {
+  announceDismissed = true;
+  if (announceTimer) clearInterval(announceTimer);
+  document.getElementById('announceBar').style.display = 'none';
+  updateHeaderOffset();
+});
+
+/* =========================================================
+   WARDROBE — fitting room carousel
+   ========================================================= */
+const LAPEL_EXTRA = { notch:0, peak:1400, shawl:1800 };
+const BREAST_EXTRA = { single:0, double:800 };
+const FIT_EXTRA = { slim:300, regular:0, relaxed:200 };
+const LINING_COLORS = ['#6e2a35', '#b08d57', '#233042', '#111318'];
+
+let wardrobeIndex = 0;
+let wardrobeState = {};
+
+function ensureWardrobeState(suit){
+  if (!wardrobeState[suit.id]) {
+    const fabric = DATA.fabrics[0] || { color:'#1c2b45', name:'Navy Wool', subtitle:'Twill' };
+    wardrobeState[suit.id] = {
+      fabricColor: fabric.color,
+      fabricLabel: fabric.name + (fabric.subtitle ? ' — ' + fabric.subtitle : ''),
+      lapel: suit.defaultLapel || 'notch',
+      lining: LINING_COLORS[0],
+      fit: 'regular',
+      breast: suit.silhouette || 'single'
+    };
+  }
+  return wardrobeState[suit.id];
+}
+
+function wardrobeComputePrice(suit, state){
+  return (parseInt(suit.basePrice, 10) || 0) + (LAPEL_EXTRA[state.lapel] || 0) + (BREAST_EXTRA[state.breast] || 0) + (FIT_EXTRA[state.fit] || 0);
+}
+
+function wardrobeGo(newIndex){
+  const list = DATA.wardrobe;
+  if (!list.length) return;
+  wardrobeIndex = ((newIndex % list.length) + list.length) % list.length;
+  trackView(list[wardrobeIndex].id);
+  renderWardrobe();
+}
+
+function capitalize(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+function renderWardrobe(){
+  const list = DATA.wardrobe;
+  const info = document.getElementById('wardrobeInfo');
+  const dotsWrap = document.getElementById('wardrobeDots');
+  const preview = document.getElementById('wardrobePreview');
+  if (!info) return;
+
+  if (list.length === 0) {
+    info.innerHTML = '<div class="admin-empty" style="color:rgba(247,244,238,0.5);">No wardrobe pieces yet — add some from the admin panel.</div>';
+    dotsWrap.innerHTML = '';
+    preview.style.visibility = 'hidden';
+    return;
+  }
+  preview.style.visibility = 'visible';
+  if (wardrobeIndex >= list.length) wardrobeIndex = 0;
+  const suit = list[wardrobeIndex];
+  const state = ensureWardrobeState(suit);
+  const price = wardrobeComputePrice(suit, state);
+
+  // update the shared SVG mannequin
+  document.getElementById('wcJacket').setAttribute('fill', state.fabricColor);
+  document.getElementById('wcLining').setAttribute('fill', state.lining);
+  ['notch','peak','shawl'].forEach(k => { document.getElementById('wcLapel' + capitalize(k)).style.opacity = state.lapel === k ? '1' : '0'; });
+  document.getElementById('wcButtonsSingle').style.opacity = state.breast === 'single' ? '1' : '0';
+  document.getElementById('wcButtonsDouble').style.opacity = state.breast === 'double' ? '1' : '0';
+
+  const fabricSwatches = DATA.fabrics.map(f => `<div class="swatch-dot${f.color === state.fabricColor ? ' active' : ''}" style="background:${f.color};" data-action="fabric" data-color="${f.color}" data-name="${escapeHtml(f.name)}${f.subtitle ? ' — ' + escapeHtml(f.subtitle) : ''}"></div>`).join('');
+  const liningSwatches = LINING_COLORS.map(c => `<div class="swatch-dot${c === state.lining ? ' active' : ''}" style="background:${c};" data-action="lining" data-color="${c}"></div>`).join('');
+  const lapelPills = ['notch','peak','shawl'].map(k => `<button type="button" class="pill${state.lapel === k ? ' active' : ''}" data-action="lapel" data-value="${k}">${capitalize(k)}${LAPEL_EXTRA[k] ? ' (+' + bdt(LAPEL_EXTRA[k]).replace('৳ ','৳') + ')' : ''}</button>`).join('');
+  const breastPills = ['single','double'].map(k => `<button type="button" class="pill${state.breast === k ? ' active' : ''}" data-action="breast" data-value="${k}">${k === 'single' ? 'Single-breasted' : 'Double-breasted (+৳800)'}</button>`).join('');
+  const fitPills = ['slim','regular','relaxed'].map(k => `<button type="button" class="pill${state.fit === k ? ' active' : ''}" data-action="fit" data-value="${k}">${capitalize(k)}</button>`).join('');
+
+  const soldOut = suit.status === 'sold-out';
+  const madeToOrder = suit.status === 'made-to-order';
+
+  info.innerHTML = `
+    <div class="wardrobe-count">PIECE ${String(wardrobeIndex + 1).padStart(2,'0')} / ${String(list.length).padStart(2,'0')}</div>
+    <span class="wardrobe-tag-pill">${escapeHtml(suit.tag || '')}</span>
+    ${soldOut ? '<span class="wardrobe-tag-pill" style="border-color:var(--danger); color:#e88;">Sold out</span>' : madeToOrder ? '<span class="wardrobe-tag-pill">Made to order</span>' : ''}
+    <h3>${escapeHtml(suit.name)}</h3>
+    <p class="wardrobe-desc">${escapeHtml(suit.desc)}</p>
+
+    <div class="config-group">
+      <span class="eyebrow">Cloth — ${escapeHtml(state.fabricLabel)}</span>
+      <div class="swatch-picker" style="margin-top:12px;">${fabricSwatches}</div>
+    </div>
+    <div class="config-group">
+      <span class="eyebrow">Lapel</span>
+      <div class="pill-row" style="margin-top:12px;">${lapelPills}</div>
+    </div>
+    <div class="config-group">
+      <span class="eyebrow">Breast style</span>
+      <div class="pill-row" style="margin-top:12px;">${breastPills}</div>
+    </div>
+    <div class="config-group">
+      <span class="eyebrow">Fit</span>
+      <div class="pill-row" style="margin-top:12px;">${fitPills}</div>
+    </div>
+    <div class="config-group">
+      <span class="eyebrow">Lining</span>
+      <div class="swatch-picker" style="margin-top:12px;">${liningSwatches}</div>
+    </div>
+
+    <div class="config-summary">
+      <span class="eyebrow">Total, this build</span>
+      <span class="price">${bdt(price)}</span>
+    </div>
+    <button class="btn btn-primary magnetic" id="wardrobeAddBtn" style="width:100%; justify-content:center; border:none; margin-top:18px;" ${soldOut ? 'disabled' : ''}>${soldOut ? 'Sold out' : 'Add this build to order'}</button>
+  `;
+
+  info.querySelectorAll('[data-action]').forEach(el => {
+    el.addEventListener('click', () => {
+      const action = el.dataset.action;
+      if (action === 'fabric') { state.fabricColor = el.dataset.color; state.fabricLabel = el.dataset.name; }
+      else if (action === 'lining') { state.lining = el.dataset.color; }
+      else if (action === 'lapel') { state.lapel = el.dataset.value; }
+      else if (action === 'breast') { state.breast = el.dataset.value; }
+      else if (action === 'fit') { state.fit = el.dataset.value; }
+      renderWardrobe();
+    });
+  });
+  if (!soldOut) document.getElementById('wardrobeAddBtn').addEventListener('click', () => addCurrentWardrobeToCart(suit, state));
+
+  dotsWrap.innerHTML = list.map((_, i) => `<button type="button" class="wardrobe-dot${i === wardrobeIndex ? ' active' : ''}" data-idx="${i}" aria-label="Go to piece ${i + 1}"></button>`).join('');
+  dotsWrap.querySelectorAll('.wardrobe-dot').forEach(dot => dot.addEventListener('click', () => wardrobeGo(parseInt(dot.dataset.idx, 10))));
+}
+
+function addCurrentWardrobeToCart(suit, state){
+  trackAdd(suit.id);
+  const price = wardrobeComputePrice(suit, state);
+  const note = [state.fabricLabel, capitalize(state.lapel) + ' lapel', (state.breast === 'double' ? 'Double-breasted' : 'Single-breasted'), capitalize(state.fit) + ' fit'].join(' · ');
+  const cartId = uid('wc-' + suit.id);
+  const fallbackImg = (DATA.products.find(p => p.category === 'Suit') || DATA.products[0] || {}).img || '';
+  COMBINED[cartId] = { name: suit.name + ' — Custom Build', category:'Custom Suit', price, img: fallbackImg, desc: suit.desc, care:'Custom build — cut and finished to your measurements at consultation.', sizes: [] };
+  addToCart(cartId, null, 1, note);
+  openCart();
+}
+
+/* ---- wardrobe carousel arrows + swipe (static elements, wired once) ---- */
+document.getElementById('wardrobePrev').addEventListener('click', () => wardrobeGo(wardrobeIndex - 1));
+document.getElementById('wardrobeNext').addEventListener('click', () => wardrobeGo(wardrobeIndex + 1));
+(function wireWardrobeSwipe(){
+  const el = document.getElementById('wardrobePreview');
+  let startX = null;
+  el.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive:true });
+  el.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const diff = e.changedTouches[0].clientX - startX;
+    if (Math.abs(diff) > 40) wardrobeGo(wardrobeIndex + (diff < 0 ? 1 : -1));
+    startX = null;
+  }, { passive:true });
+})();
+
+</script>
+<script>
+/* =========================================================
+   INTERACTIVE BEHAVIOR (storefront)
+   ========================================================= */
+
+/* ---- reveal-on-scroll ---- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.15 });
+
+/* ---- mobile nav ---- */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  navToggle.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', (e) => {
+  if (a.id === 'sizeGuideLink') return;
+  navLinks.classList.remove('open');
+  navToggle.classList.remove('open');
+}));
+
+/* ---- header shrink + scroll progress + back-to-top ---- */
+const header = document.getElementById('siteHeader');
+const progressFill = document.getElementById('progressFill');
+const progressMarker = document.getElementById('progressMarker');
+const toTop = document.getElementById('toTop');
+function onScroll(){
+  const scrolled = window.scrollY > 40;
+  header.classList.toggle('scrolled', scrolled);
+  updateHeaderOffset();
+  const doc = document.documentElement;
+  const pct = (window.scrollY / (doc.scrollHeight - doc.clientHeight)) * 100;
+  const clamped = Math.max(0, Math.min(100, pct || 0));
+  progressFill.style.width = clamped + '%';
+  progressMarker.textContent = Math.round(clamped * 0.6) + '"';
+  toTop.classList.toggle('show', window.scrollY > 700);
+}
+function updateHeaderOffset(){
+  const bar = document.getElementById('announceBar');
+  const barH = (bar && bar.style.display !== 'none') ? bar.offsetHeight : 0;
+  header.style.top = barH + 'px';
+  const headerH = header.classList.contains('scrolled') ? 58 : 76;
+  progressFill.parentElement.style.top = (barH + headerH) + 'px';
+  const navLinksEl = document.getElementById('navLinks');
+  if (navLinksEl) navLinksEl.style.top = (barH + headerH) + 'px';
+}
+document.addEventListener('scroll', onScroll, { passive:true });
+toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+/* ---- scrollspy ---- */
+const spySectionIds = ['offers','collection','bespoke','fabrics','configurator','wardrobe','looks','booking'];
+const spyLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+const spyObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      spyLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+spySectionIds.forEach(id => { const el = document.getElementById(id); if (el) spyObserver.observe(el); });
+
+/* ---- tape measure ticks ---- */
+const tapeTrack = document.getElementById('tapeTrack');
+let ticksHtml = '';
+for (let rep = 0; rep < 2; rep++) {
+  for (let i = 0; i <= 60; i++) {
+    const major = i % 5 === 0;
+    ticksHtml += `<div class="tape-tick${major ? ' major' : ''}">${major ? i : ''}</div>`;
+  }
+}
+tapeTrack.innerHTML = ticksHtml;
+
+/* ---- animated stat counters ---- */
+function runStatCounters(){
+  const statEls = document.querySelectorAll('.stat .num');
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10) || 0;
+      const suffix = el.dataset.suffix || '';
+      if (reduceMotion || target === 0) { el.textContent = target + suffix; statObserver.unobserve(el); return; }
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      statObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  statEls.forEach(el => statObserver.observe(el));
+}
+
+/* ---- magnetic buttons (static elements only) ---- */
+if (!reduceMotion) {
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.3}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
+  });
+}
+
+/* ---- card tilt (attached per-render since cards are dynamic) ---- */
+function wireTilt(elements){
+  if (reduceMotion) return;
+  elements.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${py * -6}deg) rotateY(${px * 6}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+}
+
+/* ---- suit configurator (lapel + lining only; fabric wired in renderFabrics) ---- */
+const suitLining = document.getElementById('suitLining');
+const configPrice = document.getElementById('configPrice');
+const lapelGroups = { notch: document.getElementById('suitLapelNotch'), peak: document.getElementById('suitLapelPeak'), shawl: document.getElementById('suitLapelShawl') };
+let lapelPrice = 0;
+function updateConfigPrice(){
+  const base = parseInt(DATA.settings.suitBuilderBasePrice, 10) || 18500;
+  configPrice.textContent = bdt(base + lapelPrice);
+}
+document.querySelectorAll('#configLapel .pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#configLapel .pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    Object.entries(lapelGroups).forEach(([key, el]) => { el.style.opacity = key === pill.dataset.lapel ? '1' : '0'; });
+    lapelPrice = parseInt(pill.dataset.price, 10) || 0;
+    updateConfigPrice();
+  });
+});
+document.querySelectorAll('#configLining .swatch-dot').forEach(dot => {
+  dot.addEventListener('click', () => {
+    document.querySelectorAll('#configLining .swatch-dot').forEach(d => d.classList.remove('active'));
+    dot.classList.add('active');
+    suitLining.setAttribute('fill', dot.dataset.color);
+  });
+});
+
+/* ---- looks filter ---- */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.look-card').forEach(card => {
+      card.classList.toggle('hidden-look', !(f === 'all' || card.dataset.cat === f));
+    });
+  });
+});
+
+/* ---- booking form success ---- */
+const bookingForm = document.getElementById('bookingForm');
+const formSuccess = document.getElementById('formSuccess');
+bookingForm.addEventListener('submit', () => {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const garment = document.getElementById('garment').value;
+  const date = document.getElementById('date').value;
+  logOrder({
+    type: 'Fitting booking',
+    name: name || '—',
+    phone: phone || '—',
+    details: garment + (date ? ' · Preferred date: ' + date : ' · No date given'),
+    subtotal: null
+  });
+  bookingForm.style.display = 'none';
+  formSuccess.classList.add('show');
+});
+
+/* =========================================================
+   OVERLAYS: product quick view, size guide, cart drawer
+   ========================================================= */
+const backdropDim = document.getElementById('backdropDim');
+function openOverlay(id){ document.getElementById(id).classList.add('open'); backdropDim.classList.add('open'); }
+function closeOverlay(id){
+  document.getElementById(id).classList.remove('open');
+  if (!document.querySelector('.overlay.open') && !document.getElementById('cartDrawer').classList.contains('open')) backdropDim.classList.remove('open');
+}
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.close;
+    if (target === 'cartDrawer') closeCart(); else closeOverlay(target);
+  });
+});
+backdropDim.addEventListener('click', () => {
+  document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open'));
+  closeCart();
+  backdropDim.classList.remove('open');
+});
+
+/* ---- product quick view ---- */
+const pmMedia = document.getElementById('pmMedia');
+const pmEyebrow = document.getElementById('pmEyebrow');
+const pmName = document.getElementById('pmName');
+const pmPrice = document.getElementById('pmPrice');
+const pmDesc = document.getElementById('pmDesc');
+const pmCare = document.getElementById('pmCare');
+const pmSizes = document.getElementById('pmSizes');
+const pmQtyVal = document.getElementById('pmQtyVal');
+let pmCurrentId = null, pmSize = null, pmQty = 1;
+
+function openProduct(id){
+  const p = COMBINED[id];
+  if (!p) return;
+  trackView(id);
+  pmCurrentId = id; pmQty = 1; pmQtyVal.textContent = '1';
+  pmMedia.innerHTML = mediaCarouselHtml(p.images, p.name);
+  wireCardCarousels(pmMedia.parentElement || pmMedia);
+  pmEyebrow.textContent = String(p.category).toUpperCase();
+  pmName.textContent = p.name;
+  const soldOut = p.status === 'sold-out';
+  const madeToOrder = p.status === 'made-to-order';
+  pmPrice.innerHTML = 'FROM ' + bdt(p.price) + (soldOut ? ' <span style="color:var(--danger); font-size:.72rem; font-weight:700;">· SOLD OUT</span>' : madeToOrder ? ' <span style="color:var(--brass); font-size:.72rem; font-weight:700;">· MADE TO ORDER</span>' : '');
+  pmDesc.textContent = p.desc;
+  pmCare.textContent = p.care;
+  pmSizes.innerHTML = '';
+  const sizes = p.sizes && p.sizes.length ? p.sizes : ['One size'];
+  pmSize = sizes[0];
+  sizes.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'size-btn' + (i === 0 ? ' active' : '');
+    b.textContent = s;
+    b.addEventListener('click', () => { pmSizes.querySelectorAll('.size-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); pmSize = s; });
+    pmSizes.appendChild(b);
+  });
+  const addBtn = document.getElementById('pmAddBtn');
+  addBtn.disabled = soldOut;
+  addBtn.textContent = soldOut ? 'Sold out' : 'Add to order';
+  addBtn.style.opacity = soldOut ? '.4' : '1';
+  addBtn.style.pointerEvents = soldOut ? 'none' : 'auto';
+  openOverlay('productOverlay');
+}
+function wireQuickViewButtons(container){
+  container.querySelectorAll('[data-open]').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); openProduct(btn.dataset.open); });
+  });
+  container.querySelectorAll('.cat-media, .look-visual').forEach(media => {
+    media.addEventListener('click', () => { const card = media.closest('[data-product]'); if (card) openProduct(card.dataset.product); });
+  });
+  container.querySelectorAll('[data-quickadd]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.quickadd;
+      const p = COMBINED[id];
+      if (!p) return;
+      trackAdd(id);
+      addToCart(id, (p.sizes && p.sizes[0]) || 'One size', 1);
+      openCart();
+    });
+  });
+}
+document.getElementById('pmQtyMinus').addEventListener('click', () => { pmQty = Math.max(1, pmQty - 1); pmQtyVal.textContent = pmQty; });
+document.getElementById('pmQtyPlus').addEventListener('click', () => { pmQty = Math.min(9, pmQty + 1); pmQtyVal.textContent = pmQty; });
+document.getElementById('pmSizeGuideOpen').addEventListener('click', (e) => { e.preventDefault(); openOverlay('sizeOverlay'); });
+document.getElementById('sizeGuideLink').addEventListener('click', (e) => { e.preventDefault(); openOverlay('sizeOverlay'); });
+document.getElementById('pmAddBtn').addEventListener('click', () => { trackAdd(pmCurrentId); addToCart(pmCurrentId, pmSize, pmQty); closeOverlay('productOverlay'); openCart(); });
+
+/* ---- cart ---- */
+let cart = [];
+const cartDrawer = document.getElementById('cartDrawer');
+const cartItemsEl = document.getElementById('cartItems');
+const cartFooter = document.getElementById('cartFooter');
+const cartSubtotal = document.getElementById('cartSubtotal');
+const cartCount = document.getElementById('cartCount');
+
+function addToCart(id, size, qty, note){
+  if (!id) return;
+  if (note) { cart.push({ id, size, qty, note }); renderCart(); return; }
+  const existing = cart.find(i => i.id === id && i.size === size && !i.note);
+  if (existing) existing.qty += qty; else cart.push({ id, size, qty });
+  renderCart();
+}
+function removeFromCart(index){ cart.splice(index, 1); renderCart(); }
+function renderCart(){
+  const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+  cartCount.textContent = totalQty;
+  cartCount.classList.add('bump');
+  setTimeout(() => cartCount.classList.remove('bump'), 250);
+  if (cart.length === 0) { cartItemsEl.innerHTML = '<div class="cart-empty">Nothing added yet — quick view any piece to add it here.</div>'; cartFooter.style.display = 'none'; return; }
+  cartFooter.style.display = 'block';
+  let subtotal = 0;
+  cartItemsEl.innerHTML = '';
+  cart.forEach((item, idx) => {
+    const p = COMBINED[item.id];
+    if (!p) return;
+    const lineTotal = p.price * item.qty;
+    subtotal += lineTotal;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `<img src="${p.img}" alt="${p.name}"><div class="cart-item-info"><h4>${p.name}</h4><div class="cart-item-meta">${item.note ? item.note : 'Size ' + item.size} · Qty ${item.qty}</div><div class="cart-item-price">${bdt(lineTotal)}</div></div><button class="cart-item-remove" data-idx="${idx}" aria-label="Remove">✕</button>`;
+    cartItemsEl.appendChild(row);
+  });
+  cartSubtotal.textContent = bdt(subtotal);
+  cartItemsEl.querySelectorAll('.cart-item-remove').forEach(btn => btn.addEventListener('click', () => removeFromCart(parseInt(btn.dataset.idx, 10))));
+}
+function openCart(){ cartDrawer.classList.add('open'); backdropDim.classList.add('open'); }
+function closeCart(){ cartDrawer.classList.remove('open'); if (!document.querySelector('.overlay.open')) backdropDim.classList.remove('open'); }
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('cartWhatsapp').addEventListener('click', () => {
+  if (cart.length === 0) return;
+  const name = document.getElementById('cartName').value.trim();
+  const phone = document.getElementById('cartPhone').value.trim();
+  let subtotal = 0;
+  let lines = cart.map(item => {
+    const p = COMBINED[item.id];
+    const lineTotal = p.price * item.qty;
+    subtotal += lineTotal;
+    return `• ${p.name} (${item.note ? item.note : 'Size ' + item.size}) x${item.qty} — ${bdt(lineTotal)}`;
+  });
+  let message = 'Hi Formal Friday, I\'d like to order:\n\n' + lines.join('\n') + '\n\nSubtotal: ' + bdt(subtotal);
+  if (name) message += '\n\nName: ' + name;
+  if (phone) message += '\nPhone: ' + phone;
+  logOrder({
+    type: 'Cart order',
+    name: name || '—',
+    phone: phone || '—',
+    details: lines.join(' · '),
+    subtotal
+  });
+  const url = 'https://wa.me/' + DATA.settings.whatsappNumber + '?text=' + encodeURIComponent(message);
+  window.open(url, '_blank');
+});
+</script>
+<script>
+/* =========================================================
+   ADMIN DASHBOARD
+   ========================================================= */
+function escapeHtml(str){
+  return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fieldId(key){ return 'adminField_' + key; }
+
+function renderFormFields(schema, values){
+  return schema.map(f => {
+    const raw = values && values[f.key] !== undefined ? values[f.key] : '';
+    const id = fieldId(f.key);
+    if (f.type === 'textarea') return `<div class="admin-field full"><label for="${id}">${f.label}</label><textarea id="${id}">${escapeHtml(raw)}</textarea></div>`;
+    if (f.type === 'select') {
+      const opts = f.options.map(o => `<option value="${o}" ${o === raw ? 'selected' : ''}>${o}</option>`).join('');
+      return `<div class="admin-field"><label for="${id}">${f.label}</label><select id="${id}">${opts}</select></div>`;
+    }
+    if (f.type === 'color') return `<div class="admin-field"><label for="${id}">${f.label}</label><input type="color" id="${id}" value="${raw || '#1c2b45'}" style="height:42px; padding:4px;"></div>`;
+    if (f.type === 'number') return `<div class="admin-field"><label for="${id}">${f.label}</label><input type="number" id="${id}" value="${raw}"></div>`;
+    if (f.type === 'image') return `
+      <div class="admin-field full">
+        <label for="${id}">${f.label}</label>
+        <div style="display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;">
+          <img id="${id}_preview" src="${raw || ''}" alt="" style="width:64px; height:64px; object-fit:cover; border-radius:4px; border:1px solid rgba(20,24,31,0.15); background:var(--paper-dim); ${raw ? '' : 'display:none;'}">
+          <div style="flex:1; min-width:220px;">
+            <input type="text" id="${id}" value="${escapeHtml(raw)}" placeholder="Paste an image URL…">
+            <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
+              <input type="file" accept="image/*" id="${id}_file" style="font-size:.78rem; max-width:220px;">
+              <span id="${id}_status" style="font-size:.72rem; color:#8a8f98;"></span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:.72rem; color:#8a8f98; margin-top:6px;">Upload a photo from your device, or paste a URL above — uploads are resized and stored with this item.</p>
+      </div>`;
+    if (f.type === 'image-list') {
+      let arr = [];
+      try { arr = Array.isArray(raw) ? raw : (raw ? JSON.parse(raw) : []); } catch(e) { arr = []; }
+      if (!arr.length && values && values.img) arr = [values.img];
+      return `
+      <div class="admin-field full">
+        <label>${f.label}</label>
+        <input type="hidden" id="${id}" value='${escapeHtml(JSON.stringify(arr))}'>
+        <div class="admin-img-grid" id="${id}_thumbs">${imageListThumbsHtml(arr)}</div>
+        <div style="display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap;">
+          <input type="text" id="${id}_url" placeholder="Paste an image URL…" style="flex:1; min-width:200px;">
+          <button type="button" class="btn btn-sm btn-outline" id="${id}_addUrl" style="color:var(--ink); border-color:rgba(20,24,31,0.25);">Add URL</button>
+          <input type="file" accept="image/*" id="${id}_file" style="font-size:.78rem;">
+          <span id="${id}_status" style="font-size:.72rem; color:#8a8f98;"></span>
+        </div>
+        <p style="font-size:.72rem; color:#8a8f98; margin-top:6px;">Add as many photos as you like — shoppers can swipe through them on the storefront. The first photo is used as the cover.</p>
+      </div>`;
+    }
+    return `<div class="admin-field"><label for="${id}">${f.label}</label><input type="text" id="${id}" value="${escapeHtml(raw)}"></div>`;
+  }).join('');
+}
+function imageListThumbsHtml(arr){
+  if (!arr.length) return '<span style="font-size:.78rem; color:#8a8f98;">No photos yet.</span>';
+  return arr.map((src, i) => `
+    <div class="admin-img-thumb" data-idx="${i}">
+      <img src="${src}" alt="">
+      <button type="button" class="admin-img-remove" data-remove-idx="${i}" title="Remove">✕</button>
+      ${i === 0 ? '<span class="admin-img-cover">Cover</span>' : ''}
+    </div>`).join('');
+}
+function readFormValues(schema){
+  const values = {};
+  schema.forEach(f => {
+    const el = document.getElementById(fieldId(f.key));
+    if (f.type === 'number') values[f.key] = parseInt(el.value, 10) || 0;
+    else if (f.type === 'image-list') { try { values[f.key] = el.value ? JSON.parse(el.value) : []; } catch(e) { values[f.key] = []; } }
+    else values[f.key] = el.value;
+  });
+  const imgListField = schema.find(f => f.type === 'image-list');
+  if (imgListField) values.img = (values[imgListField.key] && values[imgListField.key][0]) || '';
+  return values;
+}
+function compressImageFile(file, onReady, onError){
+  const reader = new FileReader();
+  reader.onerror = () => onError && onError();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onerror = () => onError && onError();
+    img.onload = () => {
+      const maxDim = 900;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        const scale = maxDim / Math.max(width, height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = height;
+      canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+      onReady(canvas.toDataURL('image/jpeg', 0.78));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function wireImageUploadFields(schema){
+  schema.filter(f => f.type === 'image').forEach(f => {
+    const id = fieldId(f.key);
+    const fileInput = document.getElementById(id + '_file');
+    if (!fileInput) return;
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const status = document.getElementById(id + '_status');
+      if (status) status.textContent = 'Processing…';
+      compressImageFile(file, (dataUrl) => {
+        document.getElementById(id).value = dataUrl;
+        const preview = document.getElementById(id + '_preview');
+        if (preview) { preview.src = dataUrl; preview.style.display = ''; }
+        if (status) status.textContent = 'Ready — click Save below';
+      }, () => { if (status) status.textContent = 'Could not read that file'; });
+    });
+  });
+  schema.filter(f => f.type === 'image-list').forEach(f => {
+    const id = fieldId(f.key);
+    const hidden = document.getElementById(id);
+    const thumbsEl = document.getElementById(id + '_thumbs');
+    if (!hidden || !thumbsEl) return;
+    const getArr = () => { try { return hidden.value ? JSON.parse(hidden.value) : []; } catch(e) { return []; } };
+    const setArr = (arr) => {
+      hidden.value = JSON.stringify(arr);
+      thumbsEl.innerHTML = imageListThumbsHtml(arr);
+      thumbsEl.querySelectorAll('[data-remove-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const arr2 = getArr();
+          arr2.splice(parseInt(btn.dataset.removeIdx, 10), 1);
+          setArr(arr2);
+        });
+      });
+    };
+    setArr(getArr());
+    const urlInput = document.getElementById(id + '_url');
+    const addUrlBtn = document.getElementById(id + '_addUrl');
+    if (addUrlBtn) addUrlBtn.addEventListener('click', () => {
+      const val = urlInput.value.trim();
+      if (!val) return;
+      const arr = getArr(); arr.push(val); setArr(arr);
+      urlInput.value = '';
+    });
+    const fileInput = document.getElementById(id + '_file');
+    const status = document.getElementById(id + '_status');
+    if (fileInput) fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      if (status) status.textContent = 'Processing…';
+      compressImageFile(file, (dataUrl) => {
+        const arr = getArr(); arr.push(dataUrl); setArr(arr);
+        if (status) status.textContent = 'Added';
+        fileInput.value = '';
+      }, () => { if (status) status.textContent = 'Could not read that file'; });
+    });
+  });
+}
+
+/* ---- schemas ---- */
+const STATUS_OPTIONS = ['in-stock','made-to-order','sold-out'];
+const productSchema = [
+  { key:'name', label:'Name', type:'text' },
+  { key:'category', label:'Category label', type:'text' },
+  { key:'icon', label:'Icon', type:'select', options:['suit','blazer','shirt','trousers','waistcoat','tie','default'] },
+  { key:'price', label:'Starting price (৳)', type:'number' },
+  { key:'status', label:'Availability', type:'select', options:STATUS_OPTIONS },
+  { key:'images', label:'Photos', type:'image-list' },
+  { key:'desc', label:'Description', type:'textarea' },
+  { key:'care', label:'Fabric & care note', type:'textarea' },
+  { key:'sizes', label:'Sizes (comma separated)', type:'text' }
+];
+const fabricSchema = [
+  { key:'name', label:'Fabric name', type:'text' },
+  { key:'subtitle', label:'Subtitle (weave / color)', type:'text' },
+  { key:'color', label:'Swatch color', type:'color' }
+];
+const lookSchema = [
+  { key:'tag', label:'Tag (e.g. BOARDROOM)', type:'text' },
+  { key:'name', label:'Name', type:'text' },
+  { key:'filterCat', label:'Filter category', type:'select', options:['suit','shirt','waistcoat','accessories'] },
+  { key:'price', label:'Price (৳)', type:'number' },
+  { key:'status', label:'Availability', type:'select', options:STATUS_OPTIONS },
+  { key:'images', label:'Photos', type:'image-list' },
+  { key:'desc', label:'Short description', type:'text' },
+  { key:'care', label:'Fabric & care note', type:'textarea' },
+  { key:'sizes', label:'Sizes (comma separated)', type:'text' }
+];
+const reviewSchema = [
+  { key:'quote', label:'Quote', type:'textarea' },
+  { key:'cite', label:'Attribution', type:'text' }
+];
+const wardrobeSchema = [
+  { key:'name', label:'Suit name', type:'text' },
+  { key:'tag', label:'Tag (e.g. SIGNATURE)', type:'text' },
+  { key:'desc', label:'Description', type:'textarea' },
+  { key:'basePrice', label:'Base price (৳)', type:'number' },
+  { key:'status', label:'Availability', type:'select', options:STATUS_OPTIONS },
+  { key:'silhouette', label:'Default breast style', type:'select', options:['single','double'] },
+  { key:'defaultLapel', label:'Default lapel', type:'select', options:['notch','peak','shawl'] }
+];
+const offerSchema = [
+  { key:'title', label:'Offer title', type:'text' },
+  { key:'badge', label:'Badge (e.g. 15% OFF)', type:'text' },
+  { key:'code', label:'Promo code (optional)', type:'text' },
+  { key:'img', label:'Background photo (optional)', type:'image' },
+  { key:'desc', label:'Description', type:'textarea' },
+  { key:'validText', label:'Validity note (e.g. "Ends 30 Sept")', type:'text' },
+  { key:'ctaLabel', label:'Button label', type:'text' },
+  { key:'ctaLink', label:'Button links to', type:'select', options:['#booking','#collection','#looks','#wardrobe','#configurator','#fabrics'] },
+  { key:'featured', label:'Show in top announcement bar', type:'select', options:['yes','no'] },
+  { key:'status', label:'Status', type:'select', options:['active','inactive'] }
+];
+const settingsSchema = [
+  { key:'heroEyebrow', label:'Hero eyebrow text', type:'text' },
+  { key:'heroHeadline', label:'Hero headline (HTML: <em>, <br> allowed)', type:'textarea' },
+  { key:'heroSub', label:'Hero subheading', type:'textarea' },
+  { key:'stat1Num', label:'Stat 1 number', type:'text' }, { key:'stat1Label', label:'Stat 1 label', type:'text' },
+  { key:'stat2Num', label:'Stat 2 number', type:'text' }, { key:'stat2Label', label:'Stat 2 label', type:'text' },
+  { key:'stat3Num', label:'Stat 3 number', type:'text' }, { key:'stat3Label', label:'Stat 3 label', type:'text' },
+  { key:'stat4Num', label:'Stat 4 number', type:'text' }, { key:'stat4Label', label:'Stat 4 label', type:'text' },
+  { key:'suitBuilderBasePrice', label:'Suit builder starting price (৳)', type:'number' },
+  { key:'whatsappNumber', label:'WhatsApp number (digits, country code, no +)', type:'text' },
+  { key:'phone', label:'Display phone number', type:'text' },
+  { key:'address', label:'Shop address', type:'text' },
+  { key:'hours', label:'Opening hours', type:'text' },
+  { key:'footerTag', label:'Footer tagline', type:'textarea' }
+];
+
+/* ---- list item templates ---- */
+function adminStatusLabel(status){
+  if (status === 'sold-out') return ' · <span style="color:var(--danger); font-weight:600;">Sold out</span>';
+  if (status === 'made-to-order') return ' · <span style="color:var(--brass); font-weight:600;">Made to order</span>';
+  return '';
+}
+function productListItem(p){ return `<div class="admin-list-item"><img src="${p.img}" alt=""><div class="admin-list-item-body"><h4>${escapeHtml(p.name)}</h4><p>${bdt(p.price)} · ${escapeHtml(p.category)}${adminStatusLabel(p.status)}</p></div><div class="admin-list-item-actions"><button class="icon-btn" data-edit="${p.id}" title="Edit">✎</button><button class="icon-btn danger" data-delete="${p.id}" title="Delete">✕</button></div></div>`; }
+function fabricListItem(f){ return `<div class="admin-list-item"><span class="admin-swatch-preview" style="background:${f.color};"></span><div class="admin-list-item-body"><h4>${escapeHtml(f.name)}</h4><p>${escapeHtml(f.subtitle)}</p></div><div class="admin-list-item-actions"><button class="icon-btn" data-edit="${f.id}" title="Edit">✎</button><button class="icon-btn danger" data-delete="${f.id}" title="Delete">✕</button></div></div>`; }
+function lookListItem(l){ return `<div class="admin-list-item"><img src="${l.img}" alt=""><div class="admin-list-item-body"><h4>${escapeHtml(l.name)}</h4><p>${bdt(l.price)} · ${escapeHtml(l.tag)}${adminStatusLabel(l.status)}</p></div><div class="admin-list-item-actions"><button class="icon-btn" data-edit="${l.id}" title="Edit">✎</button><button class="icon-btn danger" data-delete="${l.id}" title="Delete">✕</button></div></div>`; }
+function reviewListItem(r){ return `<div class="admin-list-item"><div class="admin-list-item-body"><h4>${escapeHtml(r.cite)}</h4><p>${escapeHtml(r.quote)}</p></div><div class="admin-list-item-actions"><button class="icon-btn" data-edit="${r.id}" title="Edit">✎</button><button class="icon-btn danger" data-delete="${r.id}" title="Delete">✕</button></div></div>`; }
+function wardrobeListItem(w){ return `<div class="admin-list-item"><span class="admin-swatch-preview" style="background:var(--navy); display:flex; align-items:center; justify-content:center; color:var(--brass-light); font-size:.6rem; font-family:'JetBrains Mono',monospace;">${escapeHtml((w.tag||'').slice(0,3))}</span><div class="admin-list-item-body"><h4>${escapeHtml(w.name)}</h4><p>${bdt(w.basePrice)} · ${w.silhouette === 'double' ? 'Double-breasted' : 'Single-breasted'} · ${capitalize(w.defaultLapel)} lapel${adminStatusLabel(w.status)}</p></div><div class="admin-list-item-actions"><button class="icon-btn" data-edit="${w.id}" title="Edit">✎</button><button class="icon-btn danger" data-delete="${w.id}" title="Delete">✕</button></div></div>`; }
+function offerListItem(o){ return `<div class="admin-list-item"><span class="admin-swatch-preview" style="background:var(--burgundy); display:flex; align-items:center; justify-content:center; color:#fff; font-size:.58rem; font-family:'JetBrains Mono',monospace; text-align:center; padding:2px;">${escapeHtml(o.badge || '')}</span><div class="admin-list-item-body"><h4>${escapeHtml(o.title)}</h4><p>${o.code ? 'Code: ' + escapeHtml(o.code) + ' · ' : ''}${o.featured === 'yes' ? 'Featured · ' : ''}${o.status === 'active' ? '<span style=\"color:var(--ok); font-weight:600;\">Active</span>' : '<span style=\"color:#8a8f98;\">Inactive</span>'}</p></div><div class="admin-list-item-actions"><button class="icon-btn" data-edit="${o.id}" title="Edit">✎</button><button class="icon-btn danger" data-delete="${o.id}" title="Delete">✕</button></div></div>`; }
+
+/* ---- generic CRUD section renderer ---- */
+const adminEditing = { products:null, fabrics:null, looks:null, reviews:null, wardrobe:null, offers:null };
+
+function renderEntitySection(key, schema, labelSingular, listRenderer){
+  const editingId = adminEditing[key];
+  const editingItem = editingId ? DATA[key].find(i => i.id === editingId) : null;
+  const main = document.getElementById('adminMain');
+  const lower = labelSingular.toLowerCase();
+  main.innerHTML = `
+    <div class="admin-head"><div><h2>${labelSingular}s</h2><p>${DATA[key].length} ${lower}${DATA[key].length === 1 ? '' : 's'} currently live on the site.</p></div></div>
+    <div class="admin-panel-card">
+      <h3>${editingItem ? 'Edit ' + lower : 'Add new ' + lower}</h3>
+      <div class="admin-form-grid">${renderFormFields(schema, editingItem)}</div>
+      <div class="admin-actions">
+        <button class="btn btn-primary btn-sm" id="entitySaveBtn" style="border:none;">${editingItem ? 'Update' : 'Add'} ${lower}</button>
+        ${editingItem ? '<button class="btn btn-sm btn-outline" id="entityCancelBtn" style="color:var(--ink); border-color:rgba(20,24,31,0.25);">Cancel</button>' : ''}
+      </div>
+    </div>
+    <div class="admin-panel-card">
+      <h3>Current ${lower}s</h3>
+      <div class="admin-list" id="entityList">${DATA[key].length ? DATA[key].map(listRenderer).join('') : '<div class="admin-empty">Nothing here yet — add the first one above.</div>'}</div>
+    </div>
+  `;
+  wireImageUploadFields(schema);
+  document.getElementById('entitySaveBtn').addEventListener('click', () => {
+    const values = readFormValues(schema);
+    if (editingItem) { Object.assign(editingItem, values); adminEditing[key] = null; showToast('Updated'); }
+    else { values.id = uid(key.charAt(0)); DATA[key].push(values); showToast('Added'); }
+    saveCollection(key);
+    renderStorefront();
+    renderEntitySection(key, schema, labelSingular, listRenderer);
+  });
+  const cancelBtn = document.getElementById('entityCancelBtn');
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { adminEditing[key] = null; renderEntitySection(key, schema, labelSingular, listRenderer); });
+  main.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => { adminEditing[key] = btn.dataset.edit; renderEntitySection(key, schema, labelSingular, listRenderer); }));
+  main.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', () => {
+    if (!confirm('Delete this ' + lower + '? This can\'t be undone.')) return;
+    DATA[key] = DATA[key].filter(i => i.id !== btn.dataset.delete);
+    saveCollection(key);
+    renderStorefront();
+    renderEntitySection(key, schema, labelSingular, listRenderer);
+    showToast('Deleted');
+  }));
+}
+
+function renderSettingsTab(){
+  const main = document.getElementById('adminMain');
+  main.innerHTML = `
+    <div class="admin-head"><div><h2>Site Settings</h2><p>Hero copy, stats, contact details, and the WhatsApp number orders get sent to.</p></div></div>
+    <div class="admin-panel-card">
+      <div class="admin-form-grid">${renderFormFields(settingsSchema, DATA.settings)}</div>
+      <div class="admin-actions"><button class="btn btn-primary btn-sm" id="settingsSaveBtn" style="border:none;">Save settings</button></div>
+    </div>
+  `;
+  document.getElementById('settingsSaveBtn').addEventListener('click', () => {
+    Object.assign(DATA.settings, readFormValues(settingsSchema));
+    saveCollection('settings');
+    renderStorefront();
+    showToast('Settings saved');
+  });
+}
+
+function formatOrderDate(iso){
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString(undefined, { month:'short', day:'numeric' }) + ' · ' + d.toLocaleTimeString(undefined, { hour:'2-digit', minute:'2-digit' });
+  } catch (e) { return iso; }
+}
+
+function renderOrdersTab(){
+  const main = document.getElementById('adminMain');
+  const newCount = DATA.orders.filter(o => o.status === 'new').length;
+  main.innerHTML = `
+    <div class="admin-head"><div><h2>Orders</h2><p>Every WhatsApp checkout and fitting booking lands here automatically — nothing to set up.</p></div></div>
+    <div class="admin-panel-card">
+      <h3>${DATA.orders.length} total${newCount ? ' · ' + newCount + ' new' : ''}</h3>
+      <div class="admin-list" id="ordersList">
+        ${DATA.orders.length === 0
+          ? '<div class="admin-empty">No orders yet. They\'ll show up here the moment a customer sends a WhatsApp order or books a fitting.</div>'
+          : DATA.orders.map(o => `
+            <div class="order-card">
+              <div class="order-card-head">
+                <div>
+                  <span class="order-type-pill">${escapeHtml(o.type)}</span>
+                  <div class="order-contact" style="margin-top:8px;">${escapeHtml(o.name)} · ${escapeHtml(o.phone)}</div>
+                </div>
+                <span class="order-date">${formatOrderDate(o.createdAt)}</span>
+              </div>
+              <div class="order-details">${escapeHtml(o.details)}</div>
+              ${o.subtotal != null ? `<div class="order-subtotal">${bdt(o.subtotal)}</div>` : ''}
+              <div class="order-footer">
+                <select class="order-status-select ${o.status}" data-order-status="${o.id}">
+                  <option value="new" ${o.status === 'new' ? 'selected' : ''}>New</option>
+                  <option value="contacted" ${o.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+                  <option value="done" ${o.status === 'done' ? 'selected' : ''}>Done</option>
+                </select>
+                <button class="icon-btn danger" data-order-delete="${o.id}" title="Delete">✕</button>
+              </div>
+            </div>
+          `).join('')
+        }
+      </div>
+    </div>
+  `;
+  main.querySelectorAll('[data-order-status]').forEach(sel => {
+    sel.addEventListener('change', () => {
+      const order = DATA.orders.find(o => o.id === sel.dataset.orderStatus);
+      if (order) { order.status = sel.value; saveCollection('orders'); sel.className = 'order-status-select ' + sel.value; updateOrdersBadge(); }
+    });
+  });
+  main.querySelectorAll('[data-order-delete]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!confirm('Delete this order record?')) return;
+      DATA.orders = DATA.orders.filter(o => o.id !== btn.dataset.orderDelete);
+      saveCollection('orders');
+      renderOrdersTab();
+      updateOrdersBadge();
+    });
+  });
+}
+
+function updateOrdersBadge(){
+  const badge = document.getElementById('ordersTabBadge');
+  if (!badge) return;
+  const count = DATA.orders.filter(o => o.status === 'new').length;
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'inline-block' : 'none';
+}
+
+function resolveItemName(id){
+  const p = DATA.products.find(x => x.id === id); if (p) return p.name;
+  const l = DATA.looks.find(x => x.id === id); if (l) return l.name;
+  const w = DATA.wardrobe.find(x => x.id === id); if (w) return w.name + ' (wardrobe)';
+  return id;
+}
+
+function renderAnalyticsBarList(entries, max){
+  if (!entries.length) return '<div class="admin-empty">No activity yet.</div>';
+  return entries.map(([id, count]) => `
+    <div style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; font-size:.84rem; margin-bottom:6px; color:var(--ink);">
+        <span>${escapeHtml(resolveItemName(id))}</span>
+        <span style="font-family:'JetBrains Mono',monospace; color:var(--brass); font-weight:600;">${count}</span>
+      </div>
+      <div style="height:6px; background:var(--paper-dim); border-radius:3px; overflow:hidden;">
+        <div style="height:100%; width:${Math.max(6, (count / max) * 100)}%; background:var(--brass); border-radius:3px;"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAnalyticsTab(){
+  const main = document.getElementById('adminMain');
+  const views = DATA.analytics.views || {};
+  const adds = DATA.analytics.adds || {};
+  const totalViews = Object.values(views).reduce((a, b) => a + b, 0);
+  const totalAdds = Object.values(adds).reduce((a, b) => a + b, 0);
+  const totalOrders = DATA.orders.length;
+  const totalRevenue = DATA.orders.reduce((sum, o) => sum + (o.subtotal || 0), 0);
+  const topViews = Object.entries(views).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const topAdds = Object.entries(adds).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const maxView = topViews.length ? topViews[0][1] : 1;
+  const maxAdd = topAdds.length ? topAdds[0][1] : 1;
+
+  main.innerHTML = `
+    <div class="admin-head"><div><h2>Analytics</h2><p>A lightweight engagement snapshot — quick views, add-to-order clicks, and logged order value.</p></div></div>
+    <div class="admin-form-grid" style="margin-bottom:22px;">
+      <div class="admin-panel-card" style="margin-bottom:0;"><h3>Item views</h3><div style="font-family:'Fraunces',serif; font-size:1.9rem; color:var(--ink);">${totalViews}</div></div>
+      <div class="admin-panel-card" style="margin-bottom:0;"><h3>Add-to-order clicks</h3><div style="font-family:'Fraunces',serif; font-size:1.9rem; color:var(--ink);">${totalAdds}</div></div>
+      <div class="admin-panel-card" style="margin-bottom:0;"><h3>Orders logged</h3><div style="font-family:'Fraunces',serif; font-size:1.9rem; color:var(--ink);">${totalOrders}</div></div>
+      <div class="admin-panel-card" style="margin-bottom:0;"><h3>Logged order value</h3><div style="font-family:'Fraunces',serif; font-size:1.9rem; color:var(--ink);">${bdt(totalRevenue)}</div></div>
+    </div>
+    <div class="admin-panel-card">
+      <h3>Most viewed (quick view + wardrobe browsing)</h3>
+      ${renderAnalyticsBarList(topViews, maxView)}
+    </div>
+    <div class="admin-panel-card">
+      <h3>Most added to order</h3>
+      ${renderAnalyticsBarList(topAdds, maxAdd)}
+    </div>
+    <p style="font-size:.76rem; color:#8a8f98;">Counts track engagement on this device's storage since the counters were introduced — treat this as a directional signal, not exact visitor analytics.</p>
+  `;
+}
+
+function renderAdminTabContent(tab){
+  if (tab === 'orders') renderOrdersTab();
+  else if (tab === 'analytics') renderAnalyticsTab();
+  else if (tab === 'products') renderEntitySection('products', productSchema, 'Product', productListItem);
+  else if (tab === 'fabrics') renderEntitySection('fabrics', fabricSchema, 'Fabric', fabricListItem);
+  else if (tab === 'looks') renderEntitySection('looks', lookSchema, 'Look', lookListItem);
+  else if (tab === 'wardrobe') renderEntitySection('wardrobe', wardrobeSchema, 'Wardrobe piece', wardrobeListItem);
+  else if (tab === 'offers') renderEntitySection('offers', offerSchema, 'Offer', offerListItem);
+  else if (tab === 'reviews') renderEntitySection('reviews', reviewSchema, 'Review', reviewListItem);
+  else if (tab === 'settings') renderSettingsTab();
+}
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderAdminTabContent(tab.dataset.tab);
+  });
+});
+
+/* ---- toast ---- */
+let toastTimer = null;
+function showToast(msg){
+  const toast = document.getElementById('adminToast');
+  document.getElementById('adminToastMsg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* ---- login gate (in-memory only — no session storage per platform rules) ---- */
+let isAdminAuthed = false;
+function attemptLogin(){
+  const val = document.getElementById('adminPass').value;
+  if (val === ADMIN_PASSWORD) {
+    isAdminAuthed = true;
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'block';
+    document.getElementById('loginError').classList.remove('show');
+    updateStorageModePill();
+    updateOrdersBadge();
+    renderAdminTabContent('products');
+  } else {
+    document.getElementById('loginError').classList.add('show');
+  }
+}
+document.getElementById('adminLoginBtn').addEventListener('click', attemptLogin);
+document.getElementById('adminPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptLogin(); });
+document.getElementById('adminLogoutBtn').addEventListener('click', () => { isAdminAuthed = false; location.hash = ''; router(); });
+
+function updateStorageModePill(){
+  const pill = document.getElementById('storageModePill');
+  if (STORAGE_AVAILABLE) { pill.textContent = 'LIVE — CHANGES SAVE'; pill.className = 'admin-mode-pill live'; }
+  else { pill.textContent = 'DEMO — NOT SAVED'; pill.className = 'admin-mode-pill demo'; }
+}
+
+/* ---- router: #admin shows dashboard, everything else shows the storefront ---- */
+function router(){
+  const isAdminRoute = location.hash === '#admin';
+  document.getElementById('storefrontView').style.display = isAdminRoute ? 'none' : 'block';
+  document.getElementById('adminView').style.display = isAdminRoute ? 'block' : 'none';
+  if (isAdminRoute) {
+    document.getElementById('adminLogin').style.display = isAdminAuthed ? 'none' : 'flex';
+    document.getElementById('adminDashboard').style.display = isAdminAuthed ? 'block' : 'none';
+  }
+}
+window.addEventListener('hashchange', router);
+
+/* ---- init ---- */
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadData();
+  renderStorefront();
+  onScroll();
+  router();
+});
+</script>
+</body>
+</html>

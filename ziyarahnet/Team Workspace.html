@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f0fb;--shell:#1a1a1a;--panel:#fff;--ink:#14161a;--mut:#80858f;--line:#eceef2;--c1:#e4dcf4;--c2:#d6f0da;--c3:#f7f0d3;--c4:#dfeafc;--dark:#1d1d1d;--btn:#b8d9f6;--ok:#2e9e6b;--bad:#d24b4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f141b;--shell:#0a0a0a;--panel:#171a20;--ink:#eef0f3;--mut:#8f96a3;--line:#262a32;--c1:#2c2742;--c2:#1f3527;--c3:#3a3520;--c4:#1d2c44;--dark:#0d0d0d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f141b;--shell:#0a0a0a;--panel:#171a20;--ink:#eef0f3;--mut:#8f96a3;--line:#262a32;--c1:#2c2742;--c2:#1f3527;--c3:#3a3520;--c4:#1d2c44;--dark:#0d0d0d;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{height:100%;padding:14px;box-sizing:border-box}
+.shell{display:flex;background:var(--shell);border-radius:28px;height:100%;overflow:hidden}
+.side{width:78px;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:10px;flex:none}
+.logo{width:46px;height:46px;border-radius:14px;background:#f7f0d3;color:#1a1a1a;display:grid;place-items:center;font-weight:600;margin-bottom:22px}
+.nav{width:44px;height:44px;border-radius:12px;border:0;background:none;color:#9a9ea6;display:grid;place-items:center;cursor:pointer}
+.nav:hover{color:#fff}.nav.on{background:#2b2b2b;color:#fff}
+.nav:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #6aa7e8;outline-offset:2px}
+.sp{flex:1}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.main{flex:1;min-width:0;background:var(--panel);border-radius:24px;margin:10px 10px 10px 0;padding:22px 26px;overflow:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:26px;font-weight:600;margin:0}h2{font-size:18px;font-weight:600;margin:0 0 12px}
+.chip{display:flex;align-items:center;gap:10px;background:var(--line);border-radius:30px;padding:5px 14px 5px 5px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--btn);color:#14161a;display:grid;place-items:center;font-weight:600;font-size:13px}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-bottom:24px}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+.card{border-radius:20px;padding:18px}
+.prog{background:var(--c4)}
+.big{font-size:30px;font-weight:600}.mut{color:var(--mut);font-size:12px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.role b{display:block;font-size:17px;margin-top:6px}
+.bar{height:6px;border-radius:6px;background:rgba(128,128,128,.25);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-weight:400;color:var(--mut);font-size:12px;text-align:left;padding:6px 8px}
+td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.tag{border-radius:20px;padding:3px 10px;font-size:12px;background:var(--line);white-space:nowrap}
+.chk{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--mut);background:none;cursor:pointer;display:grid;place-items:center;color:#fff}
+.chk.d{background:var(--ok);border-color:var(--ok)}.chk[disabled]{opacity:.35;cursor:not-allowed}
+.dark{background:var(--dark);color:#fff}.dark .mut{color:#a8adb6}
+.dark p{margin:0 0 12px;font-size:13px;line-height:1.5}
+.btn{background:var(--btn);color:#14161a;border:0;border-radius:24px;padding:9px 20px;font-weight:500;cursor:pointer}
+.btn.sm{padding:5px 14px;font-size:12px}.btn.del{background:none;color:var(--bad);border:1px solid var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tile textarea,.f input,.f select{width:100%;box-sizing:border-box;background:rgba(255,255,255,.55);border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:9px 12px;margin-top:8px}
+:root[data-theme=dark] .tile textarea,:root[data-theme=dark] .f input{background:rgba(0,0,0,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile textarea,:root:not([data-theme=light]) .f input{background:rgba(0,0,0,.25)}}
+.tile textarea{min-height:76px;resize:vertical}
+.tile h3{margin:0 0 4px;font-size:15px;font-weight:600}.tile p{margin:0;font-size:12.5px;color:var(--mut)}
+.wb{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+.f label{display:block;font-size:12px;color:var(--mut);margin-top:10px}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feed div{padding:9px 0;border-top:1px solid var(--line);font-size:13px}.feed div:first-child{border:0}
+.dark .feed div{border-color:#333}
+.msg{font-size:12.5px;margin-top:10px;min-height:16px}.msg.e{color:var(--bad)}.msg.o{color:var(--ok)}
+.login{height:100%;display:grid;place-items:center}
+.lbox{width:min(400px,100%);background:var(--panel);border-radius:26px;overflow:hidden}
+.lhead{background:var(--shell);color:#fff;padding:24px}
+.lhead .logo{margin-bottom:14px}.lhead p{margin:4px 0 0;color:#a8adb6;font-size:13px}
+.lbody{padding:20px 24px 24px}
+.hint{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:0;border-radius:20px;padding:7px 16px;background:var(--line);cursor:pointer}.tab.on{background:var(--btn);color:#14161a}
+.pipe{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.stg{flex:1;min-width:170px;background:var(--c4)}.arrow{align-self:center;color:var(--mut);font-size:22px}
+.tag.ok{background:var(--ok);color:#fff}.log{font-size:13px;line-height:1.8;margin:0;padding-left:18px}
+.code{width:100%;min-height:170px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:var(--line);border:0;border-radius:14px;padding:12px;box-sizing:border-box;resize:vertical}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 12px}.fg button{grid-column:1/-1;justify-self:start}
+@media (max-width:820px){.two2{grid-template-columns:1fr}
+.row,.row2,.wb{grid-template-columns:1fr}
+.shell{flex-direction:column-reverse}
+.side{width:auto;flex-direction:row;padding:6px 10px;justify-content:space-around}
+.logo{display:none}.sp{display:none}
+.main{margin:10px 10px 0;padding:18px 16px}
+h1{font-size:22px}
+}
+@media (prefers-reduced-motion:no-preference){.nav{transition:background .15s,color .15s}}
+</style></head>
+<body><div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const K='wsv1';
+const ROLES={cs:{n:'Computer science',c:'--c1'},mk:{n:'Marketing',c:'--c3'},ba:{n:'Business analysis',c:'--c2'}};
+const TOOLS={
+cs:[['Data cleaning log','Record every fix to the sales files: duplicates, gaps, formats.'],['Pipeline status','Raw data → cleaned data → analysis-ready tables.'],['Notebook space','Python and SQL for forecasting and segmentation.'],['Dashboard builder','Publish the charts the other roles use.'],['Request queue','Report and fix requests from the team.']],
+mk:[['Campaign history','Past campaigns: channel, budget, dates, sales impact.'],['Channel performance','Cost per lead and conversion by channel.'],['Customer personas','Who buys, why and when.'],['Competitor tracker','Pricing, promotions and positioning.'],['Idea lab','New campaigns: hypothesis, segment, channel, expected result.']],
+ba:[['KPI board','Revenue, margin, order value, acquisition cost, retention.'],['Sales breakdown','By product, region, period and customer type.'],['Trend and seasonality','Peaks, drops and anomalies.'],['Scenario simulator','What if marketing spend rises 15%? Projected ROI.'],['Strategy scoring','Score each idea by impact, cost, risk and effort.']]};
+const IC={home:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',bench:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',admin:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',out:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>'};
+const svg=n=>'<svg viewBox="0 0 24 24">'+IC[n]+'</svg>';
+const seedU=[{id:'CS-01',name:'Nahid',role:'cs',key:'NG-2026',pw:'admin123'},{id:'MK-01',name:'Marketing lead',role:'mk',key:'MK-2026',pw:'mk123'},{id:'BA-01',name:'Analyst lead',role:'ba',key:'BA-2026',pw:'ba123'},{id:'MK-02',name:'Marketing student 2',role:'mk',key:'MK-2027',pw:'mk456'},{id:'BA-02',name:'Analyst student 2',role:'ba',key:'BA-2027',pw:'ba456'}];
+const seedT=[['Clean raw sales data','cs',1],['Build ingestion pipeline','cs',1],['Publish sales dashboard','cs',0],['Audit past campaigns','mk',0],['Build customer personas','mk',0],['Draft three new campaign ideas','mk',0],['Calculate baseline KPIs','ba',1],['Find seasonality and sales drops','ba',0],['Score and rank strategies','ba',0]].map(a=>({t:a[0],r:a[1],d:!!a[2],by:a[2]?'Team':''}));
+let S=null,U=null,V='home',msg=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(x){}
+if(!S)S={users:seedU,tasks:seedT,hist:[0,0,11,11,22,33],feed:[],notes:{}};
+S=Object.assign({data:{raw:null,clean:null,ready:false,log:[],ver:[]},nb:{py:'',sql:''},models:[],charts:[],reqs:[],backups:[],audit:[]},S);
+if(!S.mk)S.mk={camps:[{name:'Eid travel sale',channel:'Social',budget:40000,start:'2025-03-10',end:'2025-03-31',leads:420,customers:58,before:310000,during:455000},{name:'Newsletter winter deals',channel:'Email',budget:12000,start:'2025-11-15',end:'2025-12-15',leads:260,customers:49,before:280000,during:372000},{name:'Search ads: Cox\u2019s Bazar',channel:'Ads',budget:65000,start:'2025-10-01',end:'2025-10-31',leads:510,customers:44,before:300000,during:352000},{name:'Campus roadshow',channel:'Offline',budget:30000,start:'2026-01-05',end:'2026-01-20',leads:150,customers:21,before:330000,during:361000}],pers:[{name:'Weekend backpacker',who:'University students aged 19 to 25 travelling in small groups',why:'Low prices and group deals',when:'Before exams end and before long holidays'}],comp:[{name:'Rival Tours BD',pricing:'8% cheaper on package tours',promo:'Early-bird discount through December',pos:'Budget-first, little support'}],brand:[{date:'2026-09',reach:42000,eng:3.8,rating:4.3,sent:71,u:'demo'},{date:'2026-10',reach:51000,eng:4.4,rating:4.4,sent:75,u:'demo'}],ideas:[{title:'Student group-trip bundles',hyp:'Group discounts raise repeat bookings among students',seg:'Weekend backpacker',channel:'Social',out:'+12% repeat bookings in 60 days',s:'Draft',u:'demo'}],cal:[{title:'Winter deals launch',date:'2026-11-20',type:'Launch',channel:'Email',owner:'MK-01',u:'demo'}]};
+if(!S.reqs.length)S.reqs.push({t:'Weekly sales report by region',k:'New report',d:'Needed before Friday',u:'Marketing lead',r:'mk',s:'Open'});
+
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=(r)=>{const l=S.tasks.filter(x=>!r||x.r===r);return l.length?Math.round(100*l.filter(x=>x.d).length/l.length):0};
+const $=s=>document.querySelector(s);
+const ini=n=>n.trim().slice(0,1).toUpperCase();
+
+function loginView(){
+return `<div class="login"><form class="lbox" id="lf" autocomplete="off">
+<div class="lhead"><div class="logo">W</div><h1>Team workspace</h1><p>Sign in with the credentials from your CS admin.</p></div>
+<div class="lbody f"><label for="i1">Student ID</label><input id="i1" required>
+<label for="i2">Login key</label><input id="i2" required>
+<label for="i3">Password</label><input id="i3" type="password" required>
+<div class="msg e" id="lm">${msg?e(msg):''}</div>
+<button class="btn" style="width:100%;margin-top:6px">Sign in</button>
+<div class="hint">Local demo logins (ID / key / password):<br>CS-01 / NG-2026 / admin123 (admin)<br>MK-01 / MK-2026 / mk123 · MK-02 / MK-2027 / mk456<br>BA-01 / BA-2026 / ba123 · BA-02 / BA-2027 / ba456</div></div></form></div>`}
+
+function shell(body,title){
+const nav=(v,i,t)=>`<button class="nav ${V===v?'on':''}" data-go="${v}" title="${t}" aria-label="${t}">${svg(i)}</button>`;
+return `<div class="shell"><nav class="side"><div class="logo">W</div>${nav('home','home','Shared dashboard')}${nav('bench','bench','My workbench')}${U.role==='cs'?nav('admin','admin','Admin panel'):''}<div class="sp"></div><button class="nav" data-act="out" title="Sign out" aria-label="Sign out">${svg('out')}</button></nav>
+<main class="main"><div class="top"><h1>${title}</h1><div class="chip"><div class="av">${e(ini(U.name))}</div><div><div style="font-weight:500;font-size:13px">${e(U.name)}</div><div class="mut">${ROLES[U.role].n} · ${e(U.id)}</div></div></div></div>${body}</main></div>`}
+
+function chart(){
+const h=S.hist,w=400,ht=110,n=h.length;
+const pts=h.map((v,i)=>[10+i*(w-20)/Math.max(n-1,1),ht-8-(v/100)*(ht-24)]);
+const l=pts[n-1],bx=Math.min(Math.max(l[0]-34,0),w-68);
+return `<svg viewBox="0 0 ${w} ${ht+26}" width="100%" role="img" aria-label="Progress over time, now ${pct()} percent"><polyline fill="none" stroke="#6aa7e8" stroke-width="2" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/><circle cx="${l[0]}" cy="${l[1]}" r="5" fill="#6aa7e8"/><rect x="${bx}" y="${Math.max(l[1]-30,0)}" width="68" height="22" rx="11" fill="#14161a"/><text x="${bx+34}" y="${Math.max(l[1]-30,0)+15}" fill="#fff" font-size="12" text-anchor="middle">${pct()}% done</text></svg>`}
+
+function taskRows(list){
+return list.map(x=>{const i=S.tasks.indexOf(x),own=x.r===U.role;
+return `<tr><td>${e(x.t)}</td><td><span class="tag" style="background:var(${ROLES[x.r].c});color:#14161a">${ROLES[x.r].n}</span></td><td class="mut">${x.d?e(x.by):'—'}</td><td><button class="chk ${x.d?'d':''}" data-t="${i}" ${own?'':'disabled'} aria-label="${own?'Mark task '+(x.d?'not done':'done'):'Only '+ROLES[x.r].n+' can update this'}: ${e(x.t)}">${x.d?'✓':''}</button></td></tr>`}).join('')}
+const tHead='<table><thead><tr><th>Task</th><th>Team</th><th>Done by</th><th>Done</th></tr></thead><tbody>';
+
+function home(){
+const f=S.feed.slice(0,3).map(x=>`<div><b>${e(x.u)}</b> <span class="mut">${ROLES[x.r].n}</span><br>${e(x.t)}</div>`).join('')||'<p>No findings yet. Post the first one from your workbench.</p>';
+return `<div class="row"><div class="card prog"><div class="mut">Project progress</div><div class="big">${S.tasks.filter(x=>x.d).length} of ${S.tasks.length} tasks</div>${chart()}</div>
+<div><h2>Team progress</h2><div class="roles">${Object.keys(ROLES).map(r=>`<div class="card role" style="background:var(${ROLES[r].c})"><span class="mut" style="color:inherit;opacity:.7">${ROLES[r].n}</span><b>${pct(r)}%</b><span class="mut" style="color:inherit;opacity:.7">${S.tasks.filter(x=>x.r===r&&x.d).length}/${S.tasks.filter(x=>x.r===r).length} done</span><div class="bar"><i style="width:${pct(r)}%"></i></div></div>`).join('')}</div></div></div>
+<div class="row2"><div><h2>All tasks</h2><div class="tw">${tHead}${taskRows(S.tasks)}</tbody></table></div></div>
+<div class="card dark"><h2>Latest findings</h2><div class="feed">${f}</div><button class="btn" data-go="bench" style="margin-top:12px">Open my workbench</button></div></div>${pubCharts()}`}
+
+function bench(){return U.role==='cs'?csBench():U.role==='mk'?mkBench()+extra():U.role==='ba'?baBench()+extra():benchBasic()+extra()}
+function benchBasic(){
+const mine=S.tasks.filter(x=>x.r===U.role),cl=['--c1','--c2','--c3','--c4'];
+const tiles=TOOLS[U.role].map((t,i)=>{const k=U.id+'|'+t[0];return `<div class="card tile" style="background:var(${cl[i%4]})"><h3>${t[0]}</h3><p>${t[1]}</p><textarea data-n="${e(k)}" aria-label="Notes for ${t[0]}" placeholder="Notes, links, results…">${e(S.notes[k]||'')}</textarea></div>`}).join('');
+return `<div class="wb"><div><h2>${ROLES[U.role].n} tools</h2><div class="tiles">${tiles}</div></div>
+<div><h2>Your team’s tasks</h2><div class="tw">${tHead}${taskRows(mine)}</tbody></table></div>
+<h2 style="margin-top:22px">Post a finding</h2><form id="ff" class="f"><input id="fi" required placeholder="What did you learn from the data?" aria-label="Finding"><button class="btn sm" style="margin-top:10px">Share with team</button></form></div></div>`}
+
+function admin(){
+const rows=S.users.map((u,i)=>`<tr><td>${e(u.id)}</td><td>${e(u.name)}</td><td>${ROLES[u.role].n}</td><td>${e(u.key)}</td><td>${e(u.pw)}</td><td>${u.id===U.id?'<span class="mut">You</span>':`<button class="btn sm del" data-rm="${i}" aria-label="Remove ${e(u.name)}">Remove</button>`}</td></tr>`).join('');
+return `<div class="wb"><div><h2>Students (${S.users.length} of 10)</h2><div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Key</th><th>Password</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+<div class="card" style="background:var(--c4)"><h2>Add a student</h2><form id="af" class="f" autocomplete="off"><label for="a1">Name</label><input id="a1" required>
+<div class="two"><div><label for="a2">Student ID</label><input id="a2" required></div><div><label for="a3">Role</label><select id="a3">${Object.keys(ROLES).map(r=>`<option value="${r}">${ROLES[r].n}</option>`).join('')}</select></div></div>
+<div class="two"><div><label for="a4">Login key</label><input id="a4" required></div><div><label for="a5">Password</label><input id="a5" required></div></div>
+<div class="msg ${msg&&msg[0]}" role="status">${msg?e(msg[1]):''}</div><button class="btn">Add student</button></form></div></div>${adminExtra()}`}
+
+function render(){
+const a=$('#app');
+if(!U){a.innerHTML=loginView();return}
+const t={home:['Overview',home],bench:[ROLES[U.role].n+' workbench',bench],admin:['Admin panel',admin]}[V];
+a.innerHTML=shell(t[1](),t[0]);
+}
+document.addEventListener('submit',ev=>{
+ev.preventDefault();const id=ev.target.id;
+if(id==='lf'){const a=$('#i1').value.trim().toLowerCase(),k=$('#i2').value.trim(),p=$('#i3').value;
+const u=S.users.find(x=>x.id.toLowerCase()===a&&x.key===k&&x.pw===p);
+if(u){U=u;V='home';msg=null}else{msg='ID, key or password is incorrect. Check with your CS admin.'}render()}
+if(id==='ff'){const t=$('#fi').value.trim();if(!t)return;S.feed.unshift({u:U.name,r:U.role,t});save();V='home';render()}
+if(id==='af'){const v=i=>$('#a'+i).value.trim();
+if(S.users.length>=10)msg=['e','The team is full: 10 students maximum.'];
+else if(S.users.some(x=>x.id.toLowerCase()===v(2).toLowerCase()))msg=['e','That student ID already exists.'];
+else{S.users.push({id:v(2),name:v(1),role:$('#a3').value,key:v(4),pw:v(5)});aud('Added '+v(1));save();msg=['o','Student added. Share their ID, key and password.']}
+render()}
+});
+document.addEventListener('click',ev=>{
+const b=ev.target.closest('button');if(!b)return;
+if(b.dataset.go){V=b.dataset.go;msg=null;render()}
+if(b.dataset.act==='out'){U=null;msg=null;render()}
+if(b.dataset.t!==undefined){const x=S.tasks[+b.dataset.t];if(x.r!==U.role)return;x.d=!x.d;x.by=x.d?U.name:'';S.hist.push(pct());if(S.hist.length>14)S.hist.shift();save();render()}
+if(b.dataset.rm!==undefined){aud('Removed '+S.users[+b.dataset.rm].name);S.users.splice(+b.dataset.rm,1);save();msg=null;render()}
+});
+document.addEventListener('input',ev=>{const k=ev.target.dataset&&ev.target.dataset.n;if(k){S.notes[k]=ev.target.value;save()}});
+/* ---- CS workbench ---- */
+let CT='data',dm='',cfg={x:'',y:'',a:'sum',t:'bar',ti:''};
+const aud=t=>{S.audit.unshift({t,u:U?U.name:'',w:new Date().toLocaleString()});S.audit=S.audit.slice(0,30)};
+const num=v=>{const s=String(v).replace(/[$,€৳\s%]/g,'');return s!==''&&!isNaN(s)?+s:null};
+const opt=(l,s)=>l.map(x=>`<option ${x===s?'selected':''}>${e(x)}</option>`).join('');
+const pill=(t,ok)=>`<span class="tag ${ok?'ok':''}">${t}</span>`;
+const tbl=(h,r)=>r.length?`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(a=>`<tr>${a.map(v=>`<td>${e(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="mut">Nothing here yet.</p>';
+const pv=(D,n=8)=>tbl(D.h,D.r.slice(0,n));
+function csv(t,d){const r=[];let row=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===d){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(c);r.push(row);row=[];c=''}else c+=ch}if(c!==''||row.length){row.push(c);r.push(row)}return r.filter(x=>x.some(v=>String(v).trim()!==''))}
+function ld(rows,name){if(rows.length<2){dm='The file needs a header row and at least one data row.';return render()}
+const h=rows[0].map((x,i)=>String(x).trim()||'column '+(i+1));const r=rows.slice(1,5001).map(x=>h.map((_,i)=>x[i]===undefined?'':String(x[i])));
+S.data.raw={h,r,name};S.data.clean=null;S.data.ready=false;S.data.log=['Loaded '+name+': '+r.length+' rows, '+h.length+' columns'+(rows.length>5001?' (first 5,000 rows kept)':'')];
+S.data.ver.push({n:'Raw upload: '+name,rows:r.length,w:new Date().toLocaleString()});aud('Uploaded '+name);dm='';CT='data';save();render()}
+function stats(R){const s=new Set();let d=0,m=0;R.r.forEach(x=>{const k=x.map(v=>String(v).trim()).join('\u0001').toLowerCase();if(s.has(k))d++;else s.add(k);m+=x.filter(v=>String(v).trim()==='').length});return[d,m]}
+function cln(){const R=S.data.raw;if(!R)return;const log=[];let tr=0;
+let rows=R.r.map(x=>x.map(v=>{const t=String(v).trim().replace(/\s+/g,' ');if(t!==v)tr++;return t}));if(tr)log.push('Trimmed extra spaces in '+tr+' cells');
+const seen=new Set(),n0=rows.length;rows=rows.filter(x=>{const k=x.join('\u0001').toLowerCase();if(seen.has(k))return false;seen.add(k);return true});if(n0-rows.length)log.push('Removed '+(n0-rows.length)+' duplicate rows');
+R.h.forEach((h,i)=>{const ne=rows.map(x=>x[i]).filter(v=>v!==''),nn=ne.filter(v=>num(v)!==null);
+if(ne.length&&nn.length/ne.length>=.8){let cv=0,f=0;rows.forEach(x=>{const nv=num(x[i]);if(nv!==null&&x[i]!==String(nv)){x[i]=String(nv);cv++}});if(cv)log.push('Converted '+cv+' cells in "'+h+'" to plain numbers');
+const s=nn.map(num).sort((a,b)=>a-b),m=s.length?s[Math.floor(s.length/2)]:0;rows.forEach(x=>{if(num(x[i])===null){x[i]=String(m);f++}});if(f)log.push('Filled '+f+' missing or invalid values in "'+h+'" with the median ('+m+')')}
+else{let f=0,cs=0;const g={};rows.forEach(x=>{if(x[i]===''){x[i]='Unknown';f++}const k=x[i].toLowerCase();g[k]=g[k]||{};g[k][x[i]]=(g[k][x[i]]||0)+1});
+const best={};for(const k in g)best[k]=Object.entries(g[k]).sort((a,b)=>b[1]-a[1])[0][0];rows.forEach(x=>{const b=best[x[i].toLowerCase()];if(b!==x[i]){x[i]=b;cs++}});
+if(f)log.push('Filled '+f+' empty cells in "'+h+'" with "Unknown"');if(cs)log.push('Standardized capitalization in '+cs+' cells of "'+h+'"')}});
+S.data.clean={h:R.h,r:rows};S.data.ready=false;S.data.log=S.data.log.slice(0,1).concat(log.length?log:['No issues found: the data was already clean']);
+S.data.ver.push({n:'Cleaned v'+(S.data.ver.filter(x=>x.n.startsWith('Cleaned')).length+1),rows:rows.length,w:new Date().toLocaleString()});aud('Cleaned dataset')}
+function pData(){const R=S.data.raw,C=S.data.clean,st=R?stats(R):[0,0];
+return `<div class="two2"><div class="card" style="background:var(--c4)"><h2>Add data</h2><div class="f"><label for="up">Upload a CSV or Excel file</label><input id="up" type="file" accept=".csv,.xlsx,.xls"><label for="paste">Or paste cells copied from Google Sheets</label><textarea id="paste" class="code" style="min-height:90px" placeholder="Paste rows here. The first row holds the column names."></textarea><button class="btn sm" data-x="load" style="margin-top:10px">Load pasted data</button><div class="msg e">${e(dm)}</div></div></div>
+<div class="card" style="background:var(--c2)"><h2>Cleaning</h2>${R?`<p class="mut" style="margin:0 0 12px">Raw file: ${R.r.length} rows · ${st[0]} duplicates · ${st[1]} empty cells</p><button class="btn" data-x="clean">${C?'Clean again from raw':'Clean data'}</button>`:'<p class="mut">Load a file first.</p>'}</div></div>
+<h2 style="margin-top:22px">Cleaning log</h2>${S.data.log.length?`<ul class="log">${S.data.log.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'<p class="mut">Nothing yet.</p>'}${R?`<h2 style="margin-top:22px">${C?'Cleaned':'Raw'} preview</h2>${pv(C||R)}`:''}`}
+function pPipe(){const R=S.data.raw,C=S.data.clean,rd=S.data.ready;
+const c=(n,d,ok)=>`<div class="card stg"><b>${n}</b><div class="mut" style="margin:4px 0 10px">${d}</div>${pill(ok?'Done':'Waiting',ok)}</div>`;
+return `<div class="pipe">${c('Raw data',R?R.r.length+' rows from '+e(R.name):'No file uploaded',!!R)}<span class="arrow">›</span>${c('Cleaned data',C?C.r.length+' rows':'Not cleaned yet',!!C)}<span class="arrow">›</span>${c('Analysis-ready',rd?'Shared with teammates who have access':'Not published',rd)}</div>
+<div style="margin-top:16px">${C?`<button class="btn" data-x="ready">${rd?'Withdraw from team':'Publish as analysis-ready'}</button>`:'<span class="mut">Clean the data to unlock publishing.</span>'}</div>
+<h2 style="margin-top:22px">Dataset versions</h2>${tbl(['Version','Rows','When'],S.data.ver.slice().reverse().map(v=>[v.n,v.rows,v.w]))}`}
+const TPL={forecast:'import pandas as pd\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\n\ndf = pd.read_csv("analysis_ready.csv", parse_dates=["date"])\nsales = df.groupby("date")["sales"].sum().asfreq("MS")\nfit = ExponentialSmoothing(sales, trend="add", seasonal="add", seasonal_periods=12).fit()\nprint(fit.forecast(6))',segment:'import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv("analysis_ready.csv")\nX = StandardScaler().fit_transform(df[["recency", "frequency", "monetary"]])\ndf["segment"] = KMeans(n_clusters=4, n_init=10, random_state=0).fit_predict(X)\nprint(df.groupby("segment").mean(numeric_only=True))',trend:"SELECT strftime('%Y-%m', order_date) AS month,\n       SUM(amount) AS revenue,\n       COUNT(DISTINCT customer_id) AS customers\nFROM sales\nGROUP BY month\nORDER BY month;"};
+function pNb(){return `<p class="mut" style="margin:0 0 12px">This space saves your code and starter templates. Run the code in Colab, Jupyter or your SQL tool, then log the results under Models.</p><div class="tabs"><button class="tab" data-x="tpl" data-v="forecast">Forecast template</button><button class="tab" data-x="tpl" data-v="segment">Segmentation template</button><button class="tab" data-x="tpl" data-v="trend">Trend SQL template</button></div><div class="two2"><div><h2>Python</h2><textarea class="code" data-nb="py" aria-label="Python code" spellcheck="false">${e(S.nb.py)}</textarea></div><div><h2>SQL</h2><textarea class="code" data-nb="sql" aria-label="SQL code" spellcheck="false">${e(S.nb.sql)}</textarea></div></div>`}
+function pMod(){return `<div class="two2"><div><h2>Logged models</h2>${S.models.length?`<div class="tw"><table><thead><tr><th>Model</th><th>Type</th><th>Result</th><th>Notes</th><th></th></tr></thead><tbody>${S.models.map((m,i)=>`<tr><td>${e(m.n)}</td><td><span class="tag">${e(m.t)}</span></td><td><b>${e(m.m)} ${e(m.s)}</b></td><td class="mut">${e(m.note)}</td><td><button class="btn sm del" data-x="mdel" data-v="${i}" aria-label="Remove ${e(m.n)}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">No models yet. Log your first result.</p>'}</div>
+<div class="card" style="background:var(--c1)"><h2>Log a model result</h2><form id="mf" class="f" autocomplete="off"><label for="m1">Model name</label><input id="m1" required placeholder="Holt-Winters monthly sales"><div class="two"><div><label for="m2">Type</label><select id="m2"><option>Forecasting</option><option>Churn</option><option>Segmentation</option></select></div><div><label for="m3">Metric</label><select id="m3"><option>MAPE</option><option>RMSE</option><option>Accuracy</option><option>F1</option><option>Silhouette</option></select></div></div><label for="m4">Score</label><input id="m4" required placeholder="8.4% or 0.87"><label for="m5">Notes</label><input id="m5" placeholder="Features, split, caveats"><button class="btn" style="margin-top:12px">Save result</button></form></div></div>`}
+function agg(c){const D=S.data.clean;if(!D)return[];const xi=D.h.indexOf(c.x),yi=D.h.indexOf(c.y);if(xi<0)return[];const m={};D.r.forEach(r=>{(m[r[xi]]=m[r[xi]]||[]).push(yi>=0?(num(r[yi])||0):0)});
+const a=Object.entries(m).map(([k,v])=>[k,c.a==='count'?v.length:c.a==='avg'?v.reduce((s,x)=>s+x,0)/v.length:v.reduce((s,x)=>s+x,0)]);a.sort(c.t==='bar'?(p,q)=>q[1]-p[1]:(p,q)=>p[0]<q[0]?-1:1);return a.slice(0,12)}
+function chSvg(c){const a=agg(c);if(!a.length)return'<p class="mut">Pick columns to see the chart.</p>';const W=420,H=190,mx=Math.max(...a.map(x=>x[1]),1),bw=(W-30)/a.length,r2=v=>Math.round(v*100)/100;let g;
+if(c.t==='bar')g=a.map((d,i)=>{const h=d[1]/mx*(H-50);return `<rect x="${20+i*bw+3}" y="${H-30-h}" width="${bw-6}" height="${h}" rx="4" fill="#6aa7e8"><title>${e(d[0])}: ${r2(d[1])}</title></rect>`}).join('');
+else{const p=a.map((d,i)=>[20+i*bw+bw/2,H-30-d[1]/mx*(H-50)]);g=`<polyline fill="none" stroke="#6aa7e8" stroke-width="2.5" points="${p.map(q=>q.join(',')).join(' ')}"/>`+p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#6aa7e8"><title>${e(a[i][0])}: ${r2(a[i][1])}</title></circle>`).join('')}
+const lb=a.map((d,i)=>`<text x="${20+i*bw+bw/2}" y="${H-14}" font-size="9" text-anchor="middle" fill="currentColor" opacity=".65">${e(String(d[0]).slice(0,8))}</text>`).join('');
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${e(c.ti||'Chart')}">${g}${lb}<text x="20" y="12" font-size="10" fill="currentColor" opacity=".65">max ${Math.round(mx)}</text></svg>`}
+function pDash(){const C=S.data.clean;if(!C)return'<p class="mut">Clean a dataset first. Charts are built from cleaned data.</p>';
+const nc=C.h.filter((h,i)=>C.r.slice(0,20).every(r=>num(r[i])!==null));if(!C.h.includes(cfg.x))cfg.x=C.h.find(h=>!nc.includes(h))||C.h[0];if(!C.h.includes(cfg.y))cfg.y=nc[0]||C.h[0];
+const so=(l,s)=>l.map(v=>`<option ${v===s?'selected':''}>${v}</option>`).join('');
+return `<div class="two2"><div class="card" style="background:var(--c4)"><h2>Chart builder</h2><div class="f"><label for="ct">Title</label><input id="ct" data-ct value="${e(cfg.ti)}" placeholder="Revenue by region"><div class="two"><div><label for="cx">Group by</label><select id="cx" data-c="x">${opt(C.h,cfg.x)}</select></div><div><label for="cy">Measure</label><select id="cy" data-c="y">${opt(C.h,cfg.y)}</select></div></div><div class="two"><div><label for="ca">Combine</label><select id="ca" data-c="a">${so(['sum','avg','count'],cfg.a)}</select></div><div><label for="cty">Type</label><select id="cty" data-c="t">${so(['bar','line'],cfg.t)}</select></div></div></div><div style="margin-top:14px">${chSvg(cfg)}</div><button class="btn" data-x="csave" style="margin-top:10px">Save chart</button></div>
+<div><h2>Saved charts</h2>${S.charts.length?S.charts.map((c,i)=>`<div class="card" style="background:var(--c3);margin-bottom:14px"><b>${e(c.ti)}</b>${chSvg(c)}<button class="btn sm" data-x="cpub" data-v="${i}">${c.pub?'Remove from shared dashboard':'Publish to shared dashboard'}</button> <button class="btn sm del" data-x="cdel" data-v="${i}">Delete</button></div>`).join(''):'<p class="mut">Saved charts appear here. Publish one to show it on the shared dashboard.</p>'}</div></div>`}
+function pReq(){return S.reqs.length?`<div class="tw"><table><thead><tr><th>Request</th><th>From</th><th>Type</th><th>Status</th></tr></thead><tbody>${S.reqs.map((q,i)=>`<tr><td><b>${e(q.t)}</b><div class="mut">${e(q.d)}</div></td><td>${e(q.u)} <span class="mut">${ROLES[q.r].n}</span></td><td><span class="tag">${e(q.k)}</span></td><td><select data-rs="${i}" aria-label="Status for ${e(q.t)}">${['Open','In progress','Done'].map(s=>`<option ${s===q.s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">No requests yet. Marketing and business analysis post report and fix requests here.</p>'}
+function csBench(){const o=S.reqs.filter(q=>q.s==='Open').length,T=[['data','Data & cleaning'],['pipe','Pipeline'],['nb','Notebook'],['mod','Models'],['dash','Dashboards'],['req','Requests'+(o?' ('+o+')':'')]];
+return `<div class="tabs" role="tablist">${T.map(t=>`<button class="tab ${CT===t[0]?'on':''}" role="tab" aria-selected="${CT===t[0]}" data-x="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${{data:pData,pipe:pPipe,nb:pNb,mod:pMod,dash:pDash,req:pReq}[CT]()}`}
+function extra(){const ok=S.data.ready&&(U.perm||'view')!=='none',mine=S.reqs.filter(q=>q.u===U.name);
+return `<div class="wb" style="margin-top:24px"><div><h2>Analysis-ready data</h2>${ok?pv(S.data.clean,6):'<p class="mut">'+(S.data.ready?'Your data access is off. Ask the CS admin.':'The CS team hasn’t published a dataset yet.')+'</p>'}</div>
+<div><h2>Ask the CS team</h2><form id="rf" class="f" autocomplete="off"><input id="r1" required placeholder="What do you need?" aria-label="Request title"><select id="r2" aria-label="Request type"><option>New report</option><option>Fix a problem</option><option>Data question</option></select><input id="r3" placeholder="Details (optional)" aria-label="Details"><button class="btn sm" style="margin-top:10px">Send request</button></form>${mine.map(q=>`<div class="feed"><div>${e(q.t)} ${pill(e(q.s),q.s==='Done')}</div></div>`).join('')}</div></div>`}
+function pubCharts(){const p=S.charts.filter(c=>c.pub);if(!p.length||!S.data.clean||(U.perm||'view')==='none')return'';return `<h2 style="margin-top:24px">Charts from the CS team</h2><div class="tiles">${p.map(c=>`<div class="card" style="background:var(--c3)"><b>${e(c.ti)}</b>${chSvg(c)}</div>`).join('')}</div>`}
+function adminExtra(){const ot=S.users.map((u,i)=>[u,i]).filter(a=>a[0].role!=='cs');
+return `<div class="row2" style="margin-top:24px"><div><h2>Data access</h2>${ot.length?`<div class="tw"><table><thead><tr><th>Student</th><th>Analysis-ready data</th></tr></thead><tbody>${ot.map(a=>`<tr><td>${e(a[0].name)} <span class="mut">${e(a[0].id)}</span></td><td><select data-pm="${a[1]}" aria-label="Data access for ${e(a[0].name)}"><option value="view" ${(a[0].perm||'view')==='view'?'selected':''}>View only</option><option value="none" ${a[0].perm==='none'?'selected':''}>No access</option></select></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Add non-CS students to manage their data access.</p>'}
+<h2 style="margin-top:22px">Activity log</h2>${tbl(['Action','By','When'],S.audit.map(a=>[a.t,a.u,a.w]))}</div>
+<div><h2>Backups</h2><button class="btn" data-x="bk">Create backup</button>${S.backups.map((b,i)=>`<div class="feed"><div>${e(b.w)} <span class="mut">${e(b.n)}</span><br><button class="btn sm" data-x="rest" data-v="${i}">Restore</button> <button class="btn sm del" data-x="bdel" data-v="${i}">Delete</button></div></div>`).join('')||'<p class="mut" style="margin-top:12px">No backups yet.</p>'}<p class="mut" style="margin-top:12px">Backups stay in this browser. The latest three are kept.</p></div></div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,v=b.dataset.v;
+if(x==='tab')CT=v;
+else if(x==='load'){const t=$('#paste').value.trim();if(t)ld(csv(t,t.split('\n')[0].includes('\t')?'\t':','),'pasted data');return}
+else if(x==='clean')cln();
+else if(x==='ready'){S.data.ready=!S.data.ready;aud(S.data.ready?'Published analysis-ready data':'Withdrew analysis-ready data')}
+else if(x==='tpl')S.nb[v==='trend'?'sql':'py']=TPL[v];
+else if(x==='mdel')S.models.splice(+v,1);
+else if(x==='csave'){S.charts.push({x:cfg.x,y:cfg.y,a:cfg.a,t:cfg.t,ti:cfg.ti.trim()||'Untitled chart',pub:false});cfg.ti='';aud('Saved a chart')}
+else if(x==='cpub'){S.charts[+v].pub=!S.charts[+v].pub}
+else if(x==='cdel')S.charts.splice(+v,1);
+else if(x==='bk'){S.backups.unshift({w:new Date().toLocaleString(),n:S.users.length+' students, '+S.data.ver.length+' dataset versions',j:JSON.stringify(Object.assign({},S,{backups:[]}))});S.backups=S.backups.slice(0,3);aud('Created backup')}
+else if(x==='rest'){const j=JSON.parse(S.backups[+v].j),bk=S.backups;S=Object.assign({},j,{backups:bk});U=S.users.find(u=>u.id===U.id)||S.users[0];aud('Restored a backup')}
+else if(x==='bdel')S.backups.splice(+v,1);
+save();render()});
+document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset||{};
+if(t.id==='up'&&t.files[0]){const f=t.files[0],rd=new FileReader();
+if(/\.csv$/i.test(f.name)){rd.onload=()=>ld(csv(String(rd.result).replace(/^\uFEFF/,''),','),f.name);rd.readAsText(f)}
+else if(window.XLSX){rd.onload=()=>{try{const wb=XLSX.read(rd.result,{type:'array'});ld(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''}),f.name)}catch(x){dm='That Excel file could not be read. Save it as CSV and try again.';render()}};rd.readAsArrayBuffer(f)}
+else{dm='Excel support did not load. Save the sheet as CSV and upload that.';render()}}
+if(d.c){cfg[d.c]=t.value;render()}
+if(d.rs!==undefined){S.reqs[+d.rs].s=t.value;save();render()}
+if(d.pm!==undefined){S.users[+d.pm].perm=t.value;aud('Set data access for '+S.users[+d.pm].name+' to '+t.value);save();render()}});
+document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset||{};if(d.nb){S.nb[d.nb]=t.value;save()}if('ct' in d)cfg.ti=t.value});
+document.addEventListener('submit',ev=>{const id=ev.target.id;
+if(id==='mf'){S.models.unshift({n:$('#m1').value.trim(),t:$('#m2').value,m:$('#m3').value,s:$('#m4').value.trim(),note:$('#m5').value.trim()});aud('Logged model '+$('#m1').value.trim())}
+else if(id==='rf'){S.reqs.unshift({t:$('#r1').value.trim(),k:$('#r2').value,d:$('#r3').value.trim(),u:U.name,r:U.role,s:'Open'})}
+else return;save();render()});
+/* ---- Marketing workbench ---- */
+let MT='camp';
+const MK=()=>S.mk=S.mk||{camps:[],pers:[],comp:[],brand:[],ideas:[],cal:[]};
+const CH=['Social','Email','Ads','Offline'];
+const MF={
+camps:[['name','Campaign name','text'],['channel','Channel',CH],['budget','Budget','number'],['start','Start date','date'],['end','End date','date'],['leads','Leads','number'],['customers','New customers','number'],['before','Sales before','number'],['during','Sales during','number']],
+pers:[['name','Persona name','text'],['who','Who they are','text'],['why','Why they buy','text'],['when','When they buy','text']],
+comp:[['name','Competitor','text'],['pricing','Pricing','text'],['promo','Current promotions','text'],['pos','Positioning','text']],
+brand:[['date','Month','month'],['reach','Reach','number'],['eng','Engagement rate (%)','number'],['rating','Review rating (1–5)','number'],['sent','Positive sentiment (%)','number']],
+ideas:[['title','Idea','text'],['hyp','Hypothesis','text'],['seg','Target segment','text'],['channel','Channel',CH],['out','Expected outcome','text']],
+cal:[['title','Event','text'],['date','Date','date'],['type','Type',['Launch','Promotion','Content']],['channel','Channel',CH],['owner','Owner','text']]};
+const n0=v=>+v||0,mon=v=>Math.round(n0(v)).toLocaleString(),pc1=v=>v===null||!isFinite(v)?'—':(Math.round(v*10)/10)+'%';
+const lb=t=>`<div class="mut" style="color:inherit;opacity:.7">${t}</div>`;
+const delb=(k,i)=>`<button class="btn sm del" data-x="mkdel" data-v="${k}:${i}" aria-label="Remove this entry">Remove</button>`;
+const mkF=k=>`<form class="f fg" data-mk="${k}" autocomplete="off">${MF[k].map(([nm,l,t],i)=>`<div ${t==='text'?'style="grid-column:1/-1"':''}><label for="${k}${i}">${l}</label>${Array.isArray(t)?`<select id="${k}${i}" name="${nm}">${t.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="${k}${i}" name="${nm}" type="${t}" ${t==='number'?'step="any" min="0"':''} required>`}</div>`).join('')}<button class="btn" style="margin-top:12px">Add entry</button></form>`;
+const mkT=(h,rows)=>rows.length?`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p class="mut">Nothing here yet. Add the first entry.</p>';
+const mrow=(c,k,i)=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}<td>${delb(k,i)}</td></tr>`;
+const mkP=(t,k,bg,body)=>`<div class="wb"><div><h2>${t}</h2>${body}</div><div class="card" style="background:var(${bg});align-self:start"><h2>Add an entry</h2>${mkF(k)}</div></div>`;
+function pCamp(){const rows=MK().camps.map((c,i)=>{const im=n0(c.before)?(n0(c.during)-n0(c.before))/n0(c.before)*100:null;
+return mrow([`<b>${e(c.name)}</b>`,e(c.channel),e(c.start)+' to '+e(c.end),mon(c.budget),mon(c.leads),mon(c.before)+' → '+mon(c.during),`<b style="color:var(${im===null||im>=0?'--ok':'--bad'})">${im===null?'—':(im>=0?'+':'')+pc1(im)}</b>`],'camps',i)});
+return mkP('Campaign history','camps','--c3',mkT(['Campaign','Channel','Dates','Budget','Leads','Sales before → during','Impact',''],rows))}
+function pChan(){const C=MK().camps,bg=['--c1','--c2','--c3','--c4'];
+const d=CH.map(ch=>{const a=C.filter(c=>c.channel===ch),s=k=>a.reduce((t,c)=>t+n0(c[k]),0),b=s('budget'),l=s('leads'),cu=s('customers');return{ch,cnt:a.length,b,cpl:l?b/l:null,cr:l?cu/l*100:null,lift:s('during')-s('before')}});
+const lo=Math.min(...d.filter(x=>x.cpl!==null).map(x=>x.cpl)),hi=Math.max(...d.filter(x=>x.cr!==null).map(x=>x.cr));
+return `<p class="mut" style="margin:0 0 14px">This view is built from Campaign history. Add campaigns there to fill it in.</p><div class="tiles">${d.map((x,i)=>`<div class="card" style="background:var(${bg[i]})"><b style="font-size:16px">${x.ch}</b>${lb(x.cnt+' campaigns · spend '+mon(x.b))}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0"><div>${lb('Cost per lead')}<b style="font-size:20px">${x.cpl===null?'—':mon(x.cpl)}</b></div><div>${lb('Conversion rate')}<b style="font-size:20px">${pc1(x.cr)}</b></div><div style="grid-column:1/-1">${lb('Sales lift')}<b>${x.cnt?(x.lift>=0?'+':'')+mon(x.lift):'—'}</b></div></div>${x.cpl!==null&&x.cpl===lo?pill('Lowest cost per lead'):''} ${x.cr!==null&&x.cr===hi?pill('Best conversion'):''}</div>`).join('')}</div>`}
+function pPers(){const a=MK().pers;return mkP('Customer personas','pers','--c1',a.length?`<div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${a.map((p,i)=>`<div class="card" style="background:var(${['--c1','--c2','--c3','--c4'][i%4]})"><b style="font-size:16px">${e(p.name)}</b><p style="margin:6px 0 10px">${e(p.who)}</p>${lb('Why they buy')}<p style="margin:0 0 8px">${e(p.why)}</p>${lb('When they buy')}<p style="margin:0 0 12px">${e(p.when)}</p>${delb('pers',i)}</div>`).join('')}</div>`:'<p class="mut">No personas yet. Describe your first customer segment.</p>')}
+function pComp(){return mkP('Competitor tracker','comp','--c2',mkT(['Competitor','Pricing','Promotions','Positioning',''],MK().comp.map((c,i)=>mrow([`<b>${e(c.name)}</b>`,e(c.pricing),e(c.promo),e(c.pos)],'comp',i))))}
+function pBrand(){const a=MK().brand.map((b,i)=>Object.assign({i},b)).sort((p,q)=>p.date<q.date?1:-1),l=a[0],p=a[1];
+const st=(t,k,f)=>{const dv=l&&p?n0(l[k])-n0(p[k]):null;return `<div class="card" style="background:var(--c4)">${lb(t)}<b style="font-size:20px">${l?f(l[k]):'—'}</b>${dv===null?'':`<div style="font-size:12px;color:var(${dv>=0?'--ok':'--bad'})">${dv>=0?'+':''}${Math.round(dv*10)/10} vs previous month</div>`}</div>`};
+return `<div class="roles" style="margin-bottom:22px">${st('Reach','reach',mon)}${st('Engagement','eng',v=>pc1(+v))}${st('Review rating','rating',v=>v+' / 5')}${st('Positive sentiment','sent',v=>pc1(+v))}</div>`+mkP('Monthly metrics','brand','--c2',mkT(['Month','Reach','Engagement','Rating','Positive',''],a.map(b=>mrow([e(b.date),mon(b.reach),pc1(+b.eng),e(b.rating),pc1(+b.sent)],'brand',b.i))))}
+function pIdea(){const a=MK().ideas;return mkP('Idea lab','ideas','--c1',a.length?`<div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">${a.map((x,i)=>`<div class="card" style="background:var(${['--c3','--c2','--c4'][i%3]})"><b style="font-size:16px">${e(x.title)}</b>${lb('Hypothesis')}<p style="margin:0 0 8px">${e(x.hyp)}</p>${lb('Target segment · channel')}<p style="margin:0 0 8px">${e(x.seg)} · ${e(x.channel)}</p>${lb('Expected outcome')}<p style="margin:0 0 12px">${e(x.out)}</p><select data-is="${i}" aria-label="Status for ${e(x.title)}">${['Draft','Testing','Approved','Dropped'].map(s=>`<option ${s===x.s?'selected':''}>${s}</option>`).join('')}</select> ${delb('ideas',i)}</div>`).join('')}</div>`:'<p class="mut">No ideas yet. Draft a campaign concept with a clear hypothesis.</p>')}
+function pCal(){const t=new Date().toISOString().slice(0,10),a=MK().cal.map((c,i)=>Object.assign({i},c)).sort((p,q)=>p.date<q.date?-1:1);
+return mkP('Content calendar','cal','--c4',mkT(['Date','Event','Type','Channel','Owner','When',''],a.map(c=>mrow([e(c.date),`<b>${e(c.title)}</b>`,e(c.type),e(c.channel),e(c.owner),pill(c.date>=t?'Upcoming':'Past',c.date>=t)],'cal',c.i))))}
+function mkBench(){MK();const T=[['camp','Campaigns'],['chan','Channels'],['pers','Personas'],['comp','Competitors'],['brand','Brand'],['idea','Idea lab'],['cal','Calendar']];
+return `<div class="tabs" role="tablist">${T.map(t=>`<button class="tab ${MT===t[0]?'on':''}" role="tab" aria-selected="${MT===t[0]}" data-x="mktab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${{camp:pCamp,chan:pChan,pers:pPers,comp:pComp,brand:pBrand,idea:pIdea,cal:pCal}[MT]()}`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,v=b.dataset.v;
+if(x==='mktab')MT=v;else if(x==='mkdel'){const p=v.split(':');MK()[p[0]].splice(+p[1],1);save()}else return;render()});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.is!==undefined){MK().ideas[+t.dataset.is].s=t.value;save();render()}});
+document.addEventListener('submit',ev=>{const k=ev.target.dataset.mk;if(!k)return;MK()[k].push(Object.assign(Object.fromEntries(new FormData(ev.target)),{u:U.name},k==='ideas'?{s:'Draft'}:{}));aud('Marketing: added to '+k);save();render()});
+/* ---- Business analyst workbench ---- */
+let BT='kpi';
+const BA=()=>S.ba=S.ba||{map:{},cogs:60,dim:'prod',sim:{spend:100000,rev:1000000,margin:30,mult:2.5,pct:15,eff:80},strat:[],swot:{s:'',w:'',o:'',t:''},rc:{p:'',w:['','','','',''],c:''},rep:{sum:'',rec:''}};
+const BD=()=>S.data.ready&&(U.perm||'view')!=='none'?S.data.clean:null;
+const mo=v=>{const d=new Date(v);return isNaN(d)?null:d.toISOString().slice(0,7)};
+const MAPL=[['date','Date'],['rev','Revenue or amount'],['prod','Product'],['reg','Region'],['ctype','Customer type'],['cid','Customer ID'],['cost','Cost (optional)']];
+function guess(D){const f=re=>D.h.find(h=>re.test(h))||'';return{date:f(/date|time|month|day/i),rev:f(/revenue|amount|sales|total|price/i),prod:f(/product|item|sku|category/i),reg:f(/region|city|area|division|district|location/i),ctype:f(/segment|customer.?type|type/i),cid:f(/customer.?id|client|user|cust/i),cost:f(/cost|cogs/i)}}
+function bdata(){const D=BD(),m=BA().map;if(!D)return null;const ix=k=>m[k]?D.h.indexOf(m[k]):-1,I={d:ix('date'),rev:ix('rev'),prod:ix('prod'),reg:ix('reg'),ct:ix('ctype'),cid:ix('cid'),cost:ix('cost')};if(I.rev<0)return null;
+return D.r.map(r=>({d:I.d>=0?mo(r[I.d]):null,rev:n0(num(r[I.rev])),prod:I.prod>=0?r[I.prod]:null,reg:I.reg>=0?r[I.reg]:null,ct:I.ct>=0?r[I.ct]:null,cid:I.cid>=0?r[I.cid]:null,cost:I.cost>=0?n0(num(r[I.cost])):null}))}
+function kpis(R){const rev=R.reduce((s,r)=>s+r.rev,0),n=R.length,hasCost=R.some(r=>r.cost!==null),cost=hasCost?R.reduce((s,r)=>s+(r.cost||0),0):rev*n0(BA().cogs)/100,C=MK().camps,bud=C.reduce((s,c)=>s+n0(c.budget),0),nc=C.reduce((s,c)=>s+n0(c.customers),0);
+let ret=null;if(R.some(r=>r.cid)){const m={};R.forEach(r=>{if(r.cid)m[r.cid]=(m[r.cid]||0)+1});const v=Object.values(m);ret=v.filter(x=>x>1).length/v.length*100}
+return{rev,n,aov:n?rev/n:0,margin:rev?(rev-cost)/rev*100:null,cac:nc?bud/nc:null,ret,hasCost}}
+const group=(R,k)=>{const m={};R.forEach(r=>{const key=r[k]||'(blank)';m[key]=m[key]||[0,0];m[key][0]+=r.rev;m[key][1]++});return Object.entries(m)};
+const noData=()=>'<p class="mut">The CS team hasn\u2019t published analysis-ready data yet, or your data access is off. Ask the CS admin.</p>';
+const need=()=>{if(!BD())return[noData(),null];const R=bdata();return R?[null,R]:['<p class="mut">Open the KPI board and choose your revenue column first.</p>',null]};
+function pKpi(){const D=BD();if(!D)return noData();const B=BA();if(!Object.keys(B.map).length)B.map=guess(D);const R=bdata();
+const map=`<details ${R?'':'open'} style="margin-bottom:18px"><summary style="cursor:pointer;font-weight:600;margin-bottom:10px">Column mapping</summary><div class="f fg">${MAPL.map(([k,l])=>`<div><label for="bm${k}">${l}</label><select id="bm${k}" data-bm="${k}"><option>(none)</option>${opt(D.h,B.map[k])}</select></div>`).join('')}<div><label for="cogs">Cost of goods (%) if no cost column</label><input id="cogs" type="number" min="0" max="100" data-ba="cogs" value="${e(B.cogs)}"></div></div></details>`;
+if(!R)return map+'<p class="mut">Choose the revenue column to see your KPIs.</p>';
+const K=kpis(R),cd=(t,v,s,bg)=>`<div class="card" style="background:var(${bg})">${lb(t)}<b style="font-size:22px;display:block;margin:4px 0">${v}</b>${lb(s)}</div>`;
+return map+`<div class="roles">${cd('Revenue',mon(K.rev),'across '+K.n+' orders','--c4')}${cd('Profit margin',pc1(K.margin),K.hasCost?'from your cost column':'estimated at '+n0(B.cogs)+'% cost of goods','--c2')}${cd('Average order value',mon(K.aov),'revenue \u00f7 orders','--c3')}${cd('Acquisition cost',K.cac===null?'\u2014':mon(K.cac),'campaign budget \u00f7 new customers','--c1')}${cd('Retention',pc1(K.ret),K.ret===null?'map a customer ID column':'customers with 2+ orders','--c4')}</div>`}
+function pSales(){const[m,R]=need();if(m)return m;const B=BA(),DM={prod:['Product','prod'],reg:['Region','reg'],per:['Time period','d'],ct:['Customer type','ct']},[l,k]=DM[B.dim]||DM.prod;
+let g=group(R,k);g=B.dim==='per'?g.sort((a,b)=>a[0]<b[0]?-1:1):g.sort((a,b)=>b[1][0]-a[1][0]);const tot=g.reduce((s,x)=>s+x[1][0],0)||1;g=g.slice(0,24);
+return `<div class="f" style="max-width:260px;margin-bottom:14px"><label for="bd">Break revenue down by</label><select id="bd" data-bd>${Object.entries(DM).map(([v,x])=>`<option value="${v}" ${v===B.dim?'selected':''}>${x[0]}</option>`).join('')}</select></div>`+(g.length===1&&g[0][0]==='(blank)'?'<p class="mut">That column isn\u2019t mapped. Choose it on the KPI board.</p>':mkT([l,'Revenue','Orders','Share'],g.map(([n,v])=>`<tr><td>${e(n)}</td><td>${mon(v[0])}</td><td>${v[1]}</td><td><div style="display:flex;align-items:center;gap:8px;min-width:150px"><div class="bar" style="flex:1;margin:0"><i style="width:${v[0]/tot*100}%"></i></div>${pc1(v[0]/tot*100)}</div></td></tr>`)))}
+function ln(a,fl){const W=460,H=170,mx=Math.max(...a.map(x=>x[1]),1),st=(W-30)/Math.max(a.length-1,1),p=a.map((d,i)=>[15+i*st,H-25-d[1]/mx*(H-45)]);
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monthly revenue trend"><polyline fill="none" stroke="#6aa7e8" stroke-width="2.5" stroke-linejoin="round" points="${p.map(q=>q.join(',')).join(' ')}"/>${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${fl[i]?5:2.5}" fill="${fl[i]==='peak'?'#2e9e6b':fl[i]==='drop'?'#d24b4b':'#6aa7e8'}"><title>${e(a[i][0])}: ${mon(a[i][1])}</title></circle>`).join('')}<text x="15" y="${H-6}" font-size="10" fill="currentColor" opacity=".65">${e(a[0][0])}</text><text x="${W-15}" y="${H-6}" font-size="10" text-anchor="end" fill="currentColor" opacity=".65">${e(a[a.length-1][0])}</text></svg>`}
+function pTrend(){const[m,R]=need();if(m)return m;const a=group(R,'d').filter(x=>x[0]!=='(blank)').sort((p,q)=>p[0]<q[0]?-1:1).map(x=>[x[0],x[1][0]]);
+if(a.length<3)return'<p class="mut">This view needs at least three months of dates. Check the date column on the KPI board.</p>';
+const mean=a.reduce((s,x)=>s+x[1],0)/a.length,sd=Math.sqrt(a.reduce((s,x)=>s+(x[1]-mean)**2,0)/a.length)||1,fl=a.map(x=>{const z=(x[1]-mean)/sd;return z>1.5?'peak':z<-1.5?'drop':''}),out=a.map((x,i)=>fl[i]?[x,fl[i]]:null).filter(Boolean);
+const se=Array(12).fill(0).map(()=>[0,0]);a.forEach(x=>{const k=+x[0].slice(5,7)-1;se[k][0]+=x[1];se[k][1]++});const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ix=se.map(s=>s[1]?s[0]/s[1]/mean:null),mxI=Math.max(...ix.filter(v=>v!==null));
+return `<h2>Monthly revenue</h2>${ln(a,fl)}<p class="mut">Green dots are peaks, red dots are drops: months more than 1.5 standard deviations from the average.</p><div class="two2" style="margin-top:18px"><div><h2>Peaks and drops</h2>${out.length?mkT(['Month','Revenue','vs average','Flag'],out.map(([x,f])=>`<tr><td>${e(x[0])}</td><td>${mon(x[1])}</td><td style="color:var(--${f==='peak'?'ok':'bad'})">${(x[1]>=mean?'+':'')+pc1((x[1]-mean)/mean*100)}</td><td>${pill(f==='peak'?'Peak':'Drop',f==='peak')}</td></tr>`)):'<p class="mut">No unusual months found.</p>'}</div><div><h2>Seasonality index</h2><p class="mut" style="margin:0 0 8px">1.00 is an average month.</p>${ix.map((v,i)=>v===null?'':`<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span style="width:34px">${MN[i]}</span><div class="bar" style="flex:1;margin:0"><i style="width:${v/mxI*100}%"></i></div><span style="width:40px;text-align:right">${v.toFixed(2)}</span></div>`).join('')}</div></div>`}
+function simRes(){const s=BA().sim,x=s.spend*s.pct/100,xr=x*s.mult*s.eff/100,xp=xr*s.margin/100-x;return{x,xr,xp,roi:x?xp/x*100:0,rev2:n0(s.rev)+xr}}
+function simOut(){const s=BA().sim,r=simRes();return `${lb('Spend change')}<b style="font-size:26px">${s.pct>=0?'+':''}${s.pct}%</b> <span style="opacity:.7">(${r.x>=0?'+':''}${mon(r.x)})</span><div class="two2" style="gap:14px;margin:16px 0"><div>${lb('Extra revenue')}<b style="font-size:18px">${mon(r.xr)}</b></div><div>${lb('Extra profit after spend')}<b style="font-size:18px">${mon(r.xp)}</b></div><div>${lb('Projected ROI')}<b style="font-size:18px">${pc1(r.roi)}</b></div><div>${lb('New total revenue')}<b style="font-size:18px">${mon(r.rev2)}</b></div></div>${pill(r.xp>0?'Worth testing':'Does not pay back at these assumptions',r.xp>0)}`}
+function pSim(){const s=BA().sim,F=(k,l)=>`<div><label for="s${k}">${l}</label><input id="s${k}" data-sim="${k}" type="number" step="any" value="${s[k]}"></div>`;
+return `<div class="two2"><div class="card" style="background:var(--c4)"><h2>Assumptions</h2><div class="f fg">${F('spend','Current marketing spend')}${F('rev','Current revenue')}${F('margin','Profit margin (%)')}${F('mult','Revenue per 1 of extra spend')}${F('eff','Efficiency of new spend (%)')}</div><div class="f"><label for="spct">Change marketing spend by (%)</label><input id="spct" data-sim="pct" type="range" min="-50" max="100" value="${s.pct}"></div><button class="btn sm" data-x="simfill" style="margin-top:14px">Fill from team data</button><p class="mut">Fill uses the published sales data and Campaign history. Efficiency under 100% allows for diminishing returns.</p></div><div class="card dark" id="simout">${simOut()}</div></div>`}
+const sc=s=>Math.round((n0(s.imp)*.4+(6-n0(s.cost))*.2+(6-n0(s.risk))*.2+(6-n0(s.eff))*.2)/5*100);
+function pStrat(){const B=BA(),a=B.strat.map((s,ix)=>Object.assign({},s,{ix,sc:sc(s)})).sort((p,q)=>q.sc-p.sc),S5=(ix,k,v)=>`<select data-sc="${ix}:${k}" aria-label="${k} score">${[1,2,3,4,5].map(n=>`<option ${n==v?'selected':''}>${n}</option>`).join('')}</select>`,F=(k,l)=>`<div><label for="st${k}">${l}</label><select id="st${k}" name="${k}">${[1,2,3,4,5].map(n=>`<option ${n===3?'selected':''}>${n}</option>`).join('')}</select></div>`;
+return `<div class="wb"><div><h2>Strategy ranking</h2><p class="mut" style="margin:0 0 10px">Score out of 100: 40% impact, plus 20% each for low cost, low risk and low effort.</p>${mkT(['#','Strategy','Impact','Cost','Risk','Effort','Score',''],a.map((s,i)=>`<tr><td>${i+1}</td><td><b>${e(s.n)}</b>${s.src?' '+pill(e(s.src)):''}</td><td>${S5(s.ix,'imp',s.imp)}</td><td>${S5(s.ix,'cost',s.cost)}</td><td>${S5(s.ix,'risk',s.risk)}</td><td>${S5(s.ix,'eff',s.eff)}</td><td><b>${s.sc}</b></td><td><button class="btn sm del" data-x="sdel" data-v="${s.ix}" aria-label="Remove ${e(s.n)}">Remove</button></td></tr>`))}</div>
+<div class="card" style="background:var(--c1);align-self:start"><h2>Add a strategy</h2><form class="f fg" data-bf="strat" autocomplete="off"><div style="grid-column:1/-1"><label for="stn">Strategy</label><input id="stn" name="n" required></div>${F('imp','Impact (5 = high)')}${F('cost','Cost (5 = costly)')}${F('risk','Risk (5 = risky)')}${F('eff','Effort (5 = heavy)')}<button class="btn" style="margin-top:12px">Add strategy</button></form><button class="btn sm" data-x="imp" style="margin-top:14px">Import ideas from the Idea lab</button></div></div>`}
+function pDiag(){const B=BA(),sw=(k,t,bg,ph)=>`<div class="card" style="background:var(${bg})"><b>${t}</b><textarea class="code" style="min-height:110px;margin-top:8px" data-ba="swot.${k}" aria-label="${t}" placeholder="${ph}">${e(B.swot[k])}</textarea></div>`;
+return `<h2>SWOT</h2><div class="two2">${sw('s','Strengths','--c2','What worked in the period?')}${sw('w','Weaknesses','--c3','What held sales back inside the business?')}${sw('o','Opportunities','--c4','Which segments, channels or trends can we use?')}${sw('t','Threats','--c1','Competitors, costs, seasonality, market shifts')}</div>
+<h2 style="margin-top:24px">Root cause: five whys</h2><div class="f" style="max-width:640px"><label for="rcp">Problem to explain</label><input id="rcp" data-ba="rc.p" value="${e(B.rc.p)}" placeholder="Sales dropped 18% in March">${B.rc.w.map((w,i)=>`<label for="rcw${i}">Why ${i+1}?</label><input id="rcw${i}" data-ba="rc.w.${i}" value="${e(w)}">`).join('')}<label for="rcc">Root cause</label><input id="rcc" data-ba="rc.c" value="${e(B.rc.c)}"></div>`}
+function repo(){const B=BA(),R=BD()&&bdata(),K=R?kpis(R):null,top=B.strat.map(s=>Object.assign({},s,{sc:sc(s)})).sort((a,b)=>b.sc-a.sc).slice(0,3),r=simRes(),s=B.sim;
+return[['Executive summary',[B.rep.sum||'Write the summary in the box on the left.']],
+['Where we are',K?['Revenue '+mon(K.rev)+' from '+K.n+' orders','Average order value '+mon(K.aov),'Profit margin '+pc1(K.margin)+(K.hasCost?'':' (estimated)'),'Customer acquisition cost '+(K.cac===null?'n/a':mon(K.cac)),'Retention '+pc1(K.ret)]:['Map the published sales data to fill this in.']],
+['Why sales moved',[B.rc.p?'Problem: '+B.rc.p:'',...B.rc.w.filter(Boolean).map((w,i)=>'Why '+(i+1)+': '+w),B.rc.c?'Root cause: '+B.rc.c:''].filter(Boolean)],
+['Top strategies',top.map((t,i)=>(i+1)+'. '+t.n+' (score '+t.sc+')')],
+['Projected impact',['Marketing spend '+(s.pct>=0?'+':'')+s.pct+'%: extra revenue '+mon(r.xr)+', extra profit '+mon(r.xp)+', ROI '+pc1(r.roi)]],
+['Recommendations',(B.rep.rec||'').split('\n').filter(Boolean)]]}
+function pRep(){const B=BA(),sl=repo();
+return `<div class="two2"><div class="f"><h2>Write</h2><label for="rs">Executive summary</label><textarea id="rs" class="code" data-ba="rep.sum">${e(B.rep.sum)}</textarea><label for="rr">Recommendations (one per line)</label><textarea id="rr" class="code" data-ba="rep.rec">${e(B.rep.rec)}</textarea><h2 style="margin-top:18px">Slide outline</h2><textarea class="code" readonly aria-label="Slide outline" style="min-height:220px">${e(sl.map(([t,b],i)=>'Slide '+(i+1)+': '+t+'\n'+b.map(x=>'- '+x).join('\n')).join('\n\n'))}</textarea><p class="mut">Copy this outline into PowerPoint or Slides, or ask Claude to turn it into a deck.</p></div>
+<div class="card" style="background:var(--c4)"><h2>Report preview</h2>${sl.map(([t,b])=>`<h3 style="margin:14px 0 4px;font-size:15px">${t}</h3><ul class="log">${b.map(x=>`<li>${e(x)}</li>`).join('')||'<li class="mut">Nothing yet</li>'}</ul>`).join('')}</div></div>`}
+function baBench(){const T=[['kpi','KPI board'],['sales','Sales breakdown'],['trend','Trends'],['sim','Scenarios'],['strat','Priorities'],['diag','Diagnosis'],['rep','Report']];
+return `<div class="tabs" role="tablist">${T.map(t=>`<button class="tab ${BT===t[0]?'on':''}" role="tab" aria-selected="${BT===t[0]}" data-x="batab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${{kpi:pKpi,sales:pSales,trend:pTrend,sim:pSim,strat:pStrat,diag:pDiag,rep:pRep}[BT]()}`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,v=b.dataset.v,B=BA();
+if(x==='batab')BT=v;
+else if(x==='sdel'){B.strat.splice(+v,1);save()}
+else if(x==='imp'){MK().ideas.filter(i=>i.s!=='Dropped'&&!B.strat.some(s=>s.n===i.title)).forEach(i=>B.strat.push({n:i.title,imp:3,cost:3,risk:3,eff:3,src:'Idea lab'}));save()}
+else if(x==='simfill'){const C=MK().camps,bud=C.reduce((s,c)=>s+n0(c.budget),0),lift=C.reduce((s,c)=>s+n0(c.during)-n0(c.before),0),R=BD()&&bdata();if(bud)B.sim.spend=Math.round(bud);if(bud&&lift>0)B.sim.mult=Math.round(lift/bud*100)/100;if(R){const K=kpis(R);B.sim.rev=Math.round(K.rev);if(K.margin!==null)B.sim.margin=Math.round(K.margin*10)/10}save()}
+else return;render()});
+document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset||{};
+if(d.bm!==undefined){BA().map[d.bm]=t.value==='(none)'?'':t.value;save();render()}
+else if(d.bd!==undefined){BA().dim=t.value;save();render()}
+else if(d.sc!==undefined){const p=d.sc.split(':');BA().strat[+p[0]][p[1]]=+t.value;save();render()}
+else if(d.ba!==undefined&&BT==='rep')render()});
+document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset||{};
+if(d.ba){const p=d.ba.split('.');let o=BA();p.slice(0,-1).forEach(k=>o=o[k]);o[p[p.length-1]]=t.value;save()}
+else if(d.sim){BA().sim[d.sim]=n0(t.value);save();const el=$('#simout');if(el)el.innerHTML=simOut()}});
+document.addEventListener('submit',ev=>{if(ev.target.dataset.bf!=='strat')return;const f=Object.fromEntries(new FormData(ev.target));BA().strat.push({n:f.n.trim(),imp:+f.imp,cost:+f.cost,risk:+f.risk,eff:+f.eff});save();render()});
+render();
+</script></body></html>
