@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itinerary Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Itinerary Lab</h1>
+  <div class="actions">
+    <button data-act="darjeeling">Darjeeling template</button>
+    <button data-act="blank">New blank trip</button>
+    <button data-act="export">Save JSON</button>
+    <label class="btn">Open JSON<input type="file" id="importFile" accept=".json" hidden></label>
+    <button class="primary" data-act="print">Print / Save as PDF</button>
+  </div>
+</header>
+
+<main class="lab">
+  <aside id="editor" aria-label="Trip editor"></aside>
+
+  <section class="stage" aria-label="Trip book">
+    <div id="book" class="book"></div>
+    <nav class="pager">
+      <button data-act="prev" aria-label="Previous pages">Previous</button>
+      <span id="pageInfo"></span>
+      <button data-act="next" aria-label="Next pages">Next</button>
+    </nav>
+  </section>
+</main>
+
+<div id="printArea" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>

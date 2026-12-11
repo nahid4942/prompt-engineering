@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life in Panels — a weekly comic diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="dot"></span>life in panels</a>
+  <nav>
+    <a href="#episodes">Episodes</a>
+    <a href="#about">About</a>
+    <button class="pill dark" id="openAdmin">Admin</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero halftone">
+    <h1 class="mega"><span>LIFE</span><span class="r">IN</span><span>PANELS</span></h1>
+    <div class="hero-art" aria-hidden="true">
+      <div class="panel p1"><svg viewBox="0 0 120 120"><circle cx="60" cy="48" r="22" fill="#fff" stroke="#000" stroke-width="4"/><circle cx="52" cy="46" r="3"/><circle cx="68" cy="46" r="3"/><path d="M50 58q10 9 20 0" fill="none" stroke="#000" stroke-width="3"/><path d="M36 38q24-34 48 0" fill="#000"/><rect x="36" y="76" width="48" height="38" rx="10" fill="#000"/></svg></div>
+      <div class="panel p2"><div class="bubble">Monday again?!</div></div>
+      <div class="panel p3"><svg viewBox="0 0 120 120"><rect x="20" y="30" width="80" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="4"/><path d="M10 96h100" stroke="#000" stroke-width="6"/><path d="M40 50h40M40 62h28" stroke="#000" stroke-width="4"/></svg></div>
+    </div>
+    <p class="tagline">Every week of real life, redrawn as a webtoon.</p>
+    <div class="row">
+      <a class="pill dark" href="#episodes">Read the latest</a>
+      <a class="pill" href="#about">How it works</a>
+    </div>
+    <a class="scroll-btn" href="#episodes" aria-label="Scroll down to episodes">
+      <span>Scroll to episodes</span>
+      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 4v16m0 0l-7-7m7 7l7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    </a>
+  </section>
+
+  <section id="episodes" class="episodes">
+    <div class="sec-head">
+      <h2>Episodes</h2>
+      <p>One episode a week. Open one and keep scrolling down, like a webtoon.</p>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="card">
+      <h2>Art and little moments are our tools of trade</h2>
+      <p>Each week the author writes down what actually happened — the commute, the exam, the late-night snack — and turns it into a short comic episode. New episodes appear here every week.</p>
+    </div>
+    <p class="stayhuman">stayhuman</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <strong>life in panels</strong>
+  <span>a weekly life update, drawn.</span>
+</footer>
+
+<!-- Reader -->
+<div class="reader" id="reader" hidden>
+  <div class="reader-bar">
+    <button class="pill" id="closeReader">Close</button>
+    <strong id="readerTitle"></strong>
+    <span id="readerWeek"></span>
+  </div>
+  <div class="reader-strip" id="readerStrip"></div>
+</div>
+
+<!-- Admin -->
+<div class="admin" id="admin" hidden>
+  <div class="admin-box">
+    <div class="admin-top">
+      <h2>Admin</h2>
+      <button class="pill" id="closeAdmin">Close</button>
+    </div>
+
+    <form id="loginForm" class="stack">
+      <label>Passcode
+        <input type="password" id="passcode" autocomplete="current-password" required>
+      </label>
+      <p class="hint" id="loginHint">First time? The default passcode is <b>panel123</b>. Change it in the Manage tab.</p>
+      <button class="pill dark">Sign in</button>
+    </form>
+
+    <div id="adminApp" hidden>
+      <div class="tabs">
+        <button data-tab="upload" class="on">Upload episode</button>
+        <button data-tab="prompt">Prompt builder</button>
+        <button data-tab="manage">Manage</button>
+      </div>
+
+      <form id="uploadForm" class="tab stack" data-pane="upload">
+        <label>Episode title <input id="epTitle" required placeholder="The Week My Laptop Died"></label>
+        <label>Week label <input id="epWeek" required placeholder="Week 47 · Nov 16–22"></label>
+        <label>Short summary <textarea id="epSummary" rows="2" placeholder="One or two lines shown on the episode card"></textarea></label>
+        <label>Cover image (optional — first panel is used if empty) <input type="file" id="epCover" accept="image/*"></label>
+        <label>Panel images, in reading order <input type="file" id="epPanels" accept="image/*" multiple required></label>
+        <div id="previewRow" class="previews"></div>
+        <button class="pill dark">Publish episode</button>
+        <p class="hint" id="uploadMsg"></p>
+      </form>
+
+      <div class="tab stack" data-pane="prompt" hidden>
+        <p class="hint">Write your week in plain words. The builder turns each day into a panel-by-panel script and an image prompt you can paste into your favourite image tool.</p>
+        <label>Main character look <input id="pChar" placeholder="young man, messy black hair, round glasses, grey hoodie"></label>
+        <div class="two">
+          <label>Art style
+            <select id="pStyle">
+              <option>black and white manga ink, halftone shading</option>
+              <option>clean webtoon, soft colours, vertical scroll</option>
+              <option>retro comic, bold outlines, limited palette</option>
+              <option>cute chibi, pastel colours</option>
+            </select>
+          </label>
+          <label>Panels per day
+            <select id="pCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+          </label>
+        </div>
+        <div id="days" class="days"></div>
+        <div class="row">
+          <button class="pill dark" id="makePrompt">Build prompts</button>
+          <button class="pill" id="copyPrompt">Copy all</button>
+        </div>
+        <textarea id="promptOut" rows="12" readonly placeholder="Your episode script and prompts will appear here."></textarea>
+      </div>
+
+      <div class="tab stack" data-pane="manage" hidden>
+        <div id="manageList" class="manage"></div>
+        <form id="pwForm" class="stack">
+          <label>New passcode <input type="password" id="newPass" minlength="4" required></label>
+          <button class="pill">Change passcode</button>
+        </form>
+        <p class="hint">Passcode and episodes are kept in this browser only. Before launching publicly, move them to a real backend.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
